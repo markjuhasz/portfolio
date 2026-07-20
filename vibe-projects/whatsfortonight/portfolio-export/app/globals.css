@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf9f6;
+  --ink: #2c2c28;
+  --ink-muted: #5c5a54;
+  --botanical: #879b7d;
+  --botanical-hover: #6f8166;
+  --soft-blue: #e1e9fe;
+  --border-subtle: rgba(44, 44, 40, 0.12);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}

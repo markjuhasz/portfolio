@@ -1,0 +1,139 @@
+# Offline overlay: cuts public-internet egress for the application containers
+# (web, worker, openviking, postgres, redis) while preserving:
+#   - Service-to-service communication (web <-> worker <-> openviking <-> redis <-> postgres).
+#   - Browser access at http://127.0.0.1:3000 (via an ingress proxy).
+#   - Access to Ollama on the Docker host (via an egress proxy).
+#
+# Why two proxies?
+# ----------------
+# A bridge with `internal: true` is the only Docker primitive that fully cuts
+# public-internet egress, but on Docker Desktop it ALSO disables:
+#   1. host->container port publishing (the host->container NAT path is gone).
+#   2. container->host gateway (192.168.65.254), so `host.docker.internal`
+#      resolves but is unreachable.
+#
+# Driver-option tweaks (`enable_ip_masquerade: false`, custom routes) don't
+# behave reliably on Docker Desktop's vpnkit-based networking, so we keep
+# `internal: true` and bridge the two needed paths with tiny `alpine/socat`
+# containers that live on BOTH networks:
+#
+#     app_internal  (internal: true)  - the application stack lives only here.
+#     app_bridge    (regular bridge)  - non-internal; the proxies attach a
+#                                       second interface to it so the host
+#                                       gateway and host port publishing work.
+#
+# Neither proxy initiates outbound traffic on its own:
+#   - ingress-web (alpine/socat): accepts inbound TCP from the host and
+#     forwards it to web:3000 over the internal network.
+#   - ollama-proxy (nginx:alpine): HTTP reverse-proxy that listens on the
+#     internal network and forwards to host.docker.internal:11434, while
+#     rewriting Host: localhost so Ollama's default CSRF allowlist accepts
+#     the request without any host-side OLLAMA_ORIGINS change.
+#
+# The application containers therefore have NO route to the public internet.
+#
+# How web/worker reach Ollama
+# ---------------------------
+# We override `LM_SERVER_BASE_URL` so the app talks to the in-stack proxy
+# (`ollama-proxy:11434`) instead of `host.docker.internal:11434`. To Ollama
+# on the host, the source IP is the proxy container's bridge IP, which is
+# routable via vpnkit. The web/worker containers themselves never see the
+# host gateway.
+#
+# Heads-up
+# --------
+# - Same Compose file on macOS, Linux, and Windows: paths are repo-relative
+#   (`./docker/...`) and `host.docker.internal:host-gateway` is provided by
+#   Docker Desktop on Mac/Win (Linux: add `extra_hosts` if you need the host).
+# - Cloud LLM providers (Groq / OpenAI / Google AI) become unreachable. Use
+#   a local model on the host (Ollama). Empty `GROQ_API_KEY` / `GOOGLE_API_KEY`
+#   in `.env.docker` is the right state when this overlay is active.
+# - postgres (5432), redis (6379), and openviking (1933) lose their
+#   127.0.0.1 publishings under this overlay because they are on the
+#   internal network. Use `docker exec` for direct CLI access (psql,
+#   redis-cli, curl) when needed.
+# - This overlay also depends on `.env` NOT being baked into the web/worker
+#   images (see `.dockerignore`). If you have older `:local` images that
+#   still embed `.env`, rebuild them with the build overlay.
+#
+# Usage
+# -----
+#   docker compose \
+#     -f docker-compose.local.yml \
+#     -f docker-compose.local.build.yml \
+#     -f docker-compose.local.offline.yml \
+#     up -d
+#
+# Verify
+# ------
+#   - In the app: open http://localhost:3000 and click the
+#     "Test internet access" button at the bottom of the home page.
+#   - From a shell:
+#     - PowerShell: powershell -File scripts\test-docker-internet-isolation.ps1
+#     - bash:       bash scripts/test-docker-internet-isolation.sh
+
+services:
+  postgres:
+    networks:
+      - app_internal
+
+  redis:
+    networks:
+      - app_internal
+
+  openviking:
+    networks:
+      - app_internal
+
+  web:
+    networks:
+      - app_internal
+    environment:
+      LM_SERVER_BASE_URL: http://ollama-proxy:11434/v1
+
+  worker:
+    networks:
+      - app_internal
+    environment:
+      LM_SERVER_BASE_URL: http://ollama-proxy:11434/v1
+
+  ingress-web:
+    image: alpine/socat:latest
+    container_name: ux_platform_local_ingress_web
+    command:
+      - "-d"
+      - "TCP-LISTEN:3000,fork,reuseaddr"
+      - "TCP:web:3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - app_internal
+      - app_bridge
+    depends_on:
+      - web
+    restart: unless-stopped
+
+  ollama-proxy:
+    # HTTP-aware reverse proxy (vs raw TCP) so we can rewrite the Host
+    # header to `localhost` -- that keeps Ollama's default CSRF protection
+    # (Host allowlist) intact on the host. See docker/ollama-proxy/nginx.conf
+    # for the full rationale.
+    image: nginx:alpine
+    container_name: ux_platform_local_ollama_proxy
+    volumes:
+      - ./docker/ollama-proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - app_internal
+      - app_bridge
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+networks:
+  app_internal:
+    name: ux_platform_internal
+    driver: bridge
+    internal: true
+  app_bridge:
+    name: ux_platform_bridge
+    driver: bridge

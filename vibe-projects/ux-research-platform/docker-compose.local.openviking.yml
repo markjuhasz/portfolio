@@ -1,0 +1,39 @@
+# Local stack + OpenViking in Docker (shared staging volume so path-based ingest works).
+#
+# Usage:
+#   docker compose -f docker-compose.local.yml -f docker-compose.local.openviking.yml up -d --build
+#
+services:
+  openviking:
+    build:
+      context: .
+      dockerfile: Dockerfile.openviking
+    image: arturdent77/ux_research:openviking-arm64
+    container_name: ux_platform_local_openviking
+    ports:
+      - "127.0.0.1:1933:1933"
+    volumes:
+      - ux_ov_staging:/tmp/ux-platform-openviking
+      - ux_ov_workspace:/var/lib/openviking
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  web:
+    environment:
+      OPENVIKING_ENABLED: "true"
+      OPENVIKING_URL: http://openviking:1933
+    volumes:
+      - ux_ov_staging:/tmp/ux-platform-openviking
+
+  worker:
+    environment:
+      OPENVIKING_ENABLED: "true"
+      OPENVIKING_URL: http://openviking:1933
+    volumes:
+      - ux_ov_staging:/tmp/ux-platform-openviking
+
+volumes:
+  ux_ov_staging:
+  ux_ov_workspace:
+

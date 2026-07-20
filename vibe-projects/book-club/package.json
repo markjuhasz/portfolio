@@ -1,0 +1,27 @@
+{
+  "name": "book_club",
+  "version": "1.0.0",
+  "description": "Single book club website built with Nuxt 3.",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "generate:portfolio": "nuxt generate",
+    "preview": "nuxt preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "@supabase/supabase-js": "^2.99.0",
+    "nuxt": "^4.3.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.2.5"
+  }
+}

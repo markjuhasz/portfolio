@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio (Next.js 16)
 
-## Getting Started
+Personal portfolio: static-first Next.js App Router site styled after [Claude Code](https://claude.com/product/claude-code), with navigation inspired by [Billy Sweeney](https://billysweeney.com/).
 
-First, run the development server:
+## Stack
+
+- Next.js **16.2.6** (pinned)
+- React **19.2.6** (pinned)
+- TypeScript, Tailwind CSS 4
+- Optional case-study password gate (`jose` signed cookie)
+
+## Placeholder visuals (Claude)
+
+Pictograms play **Lottie JSON** from `public/lottie/` (Anthropic Sanity exports). While each file loads, the matching SVG from `cdn.sanity.io` shows as a fallback. Re-download with `scripts/download-lotties.ps1` if files are missing. Vibe-coding screenshots still load from `cdn.prod.website-files.com`.
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local`:
 
-## Learn More
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `ENABLE_CASE_STUDIES_AUTH` | `false` | Set `true` to password-protect `/case-studies/*` |
+| `CASE_STUDIES_PASSWORD` | — | Required when auth is enabled |
+| `CASE_STUDIES_SECRET` | — | 32+ character signing secret when auth is enabled |
 
-To learn more about Next.js, take a look at the following resources:
+Auth is enforced in `app/case-studies/(protected)/layout.tsx` (server). Middleware only redirects for UX when auth is on—not the sole boundary.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy (Vercel)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Import repo; set **Node.js 22.x**.
+2. Add env vars in the Vercel dashboard (never commit secrets).
+3. Replace `public/cv.pdf` and `public/images/portrait.svg` with real assets before launch.
 
-## Deploy on Vercel
+Optional: [Vercel Password Protection](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/password-protection) for preview deployments (Pro).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Security maintenance
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After [Vercel security advisories](https://vercel.com/changelog/next-js-may-2026-security-release), upgrade within 48 hours:
+
+```bash
+npm install next@16.2.6 react@19.2.6 react-dom@19.2.6 --save-exact
+npm run build
+```
+
+Pre-deploy checklist:
+
+- `next` >= 16.2.6
+- `react` / `react-dom` >= 19.2.6
+- `npm audit --audit-level=high`
+
+## Robots / indexing
+
+- `/case-studies/` and `/projects/` are `Disallow` in `robots.ts` and carry `noindex` metadata.
+- Home page sections remain indexable.
+
+## Scripts
+
+```bash
+npm run build
+npm run start
+npm run lint
+```

@@ -1,0 +1,148 @@
+# Local-first stack: Postgres + Redis + web + worker (full app). Ollama stays on the host.
+#
+# Compose loads `.env.docker` (local env file). Copy `.env.docker.example` to `.env.docker` for
+# `npm run dev:docker` / `worker:docker` on the host (customize OPENVIKING_WORKSPACE there).
+#
+# Stop any other stack using ports 3000 / 5432 / 6379 (e.g. docker-compose.safe.yml) before starting.
+#
+#   docker compose -f docker-compose.local.yml up --build
+# Web/worker use digest-pinned arturdent77/ux_research images; OpenViking builds from Dockerfile.openviking
+# and tags as arturdent77/ux_research:openviking-arm64 (linux/arm64 — Docker Desktop on Apple Silicon).
+# Push: docker push arturdent77/ux_research:openviking-arm64
+#
+# Web (Next.js) ARM64 for the same registry: ./docker/build-web-arm64.sh — tag arturdent77/ux_research:web-arm64
+# (then PUSH=1 ./docker/build-web-arm64.sh to publish).
+#
+# Host-side dev against these services: use `npm run dev:docker` / `npm run worker:docker` with
+# DATABASE_URL/REDIS pointing at localhost (as in `.env.docker.example`).
+
+services:
+  postgres:
+    # Exact upstream image (no local tag/build drift). Init scripts: docker/postgres/docker-entrypoint-initdb.d/
+    image: pgvector/pgvector:0.8.2-pg18-trixie
+    container_name: ux_platform_local_postgres
+    environment:
+      POSTGRES_USER: ux
+      POSTGRES_PASSWORD: ux
+      POSTGRES_DB: ux_platform
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Postgres 18+ images expect a single mount here (not .../data); see docker-library/postgres#1259
+      - pgdata_local:/var/lib/postgresql
+      - ./docker/postgres/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ux -d ux_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:8
+    container_name: ux_platform_local_redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  openviking:
+    build:
+      context: .
+      dockerfile: Dockerfile.openviking
+    image: ux-platform/openviking:local
+    container_name: ux_platform_local_openviking
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      # ov.conf is baked from openviking/ov.conf.docker.example — rebuild openviking after edits.
+      - ux_ov_staging:/tmp/ux-platform-openviking
+      - ux_ov_workspace:/var/lib/openviking
+    environment:
+      OPENVIKING_WORKSPACE: /var/lib/openviking
+      OPENVIKING_CONFIG_FILE: /etc/openviking/ov.conf
+      # Avoid HTTPS fetch to GitHub for LiteLLM pricing JSON (MITM / self-signed proxy TLS breaks verify).
+      LITELLM_LOCAL_MODEL_COST_MAP: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command:
+      - python
+      - /app/run_server.py
+      - --host
+      - 0.0.0.0
+      - --port
+      - "1933"
+      - --config
+      - /etc/openviking/ov.conf
+    ports:
+      - "127.0.0.1:1933:1933"
+    restart: unless-stopped
+
+  web:
+    image: ux-platform/web@sha256:f4707ab5d1c8a2b6e4c4fa58e3c10d7e43c745488b29f61ccb14948a7884ba54
+    container_name: ux_platform_local_web
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      openviking:
+        condition: service_started
+    env_file:
+      - .env.docker
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://ux:ux@postgres:5432/ux_platform?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      PORT: "3000"
+      LM_SERVER_BASE_URL: http://host.docker.internal:11434/v1
+      OPENVIKING_URL: http://openviking:1933
+      OPENVIKING_ENABLED: "true"
+      OPENVIKING_API_KEY: ux-platform-local-openviking-dev
+      OPENVIKING_ACCOUNT: ux-platform
+      OPENVIKING_USER: local
+    volumes:
+      - ux_ov_staging:/tmp/ux-platform-openviking
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  worker:
+    image: ux-platform/worker@sha256:187dc52ae72181e0b8237bb23c701f3acd34c0199ee4ff47fcdb060c26481475
+    container_name: ux_platform_local_worker
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      openviking:
+        condition: service_started
+    env_file:
+      - .env.docker
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://ux:ux@postgres:5432/ux_platform?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      LM_SERVER_BASE_URL: http://host.docker.internal:11434/v1
+      OPENVIKING_URL: http://openviking:1933
+      OPENVIKING_ENABLED: "true"
+      OPENVIKING_API_KEY: ux-platform-local-openviking-dev
+      OPENVIKING_ACCOUNT: ux-platform
+      OPENVIKING_USER: local
+    volumes:
+      - ux_ov_staging:/tmp/ux-platform-openviking
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  pgdata_local:
+  ux_ov_staging:
+  ux_ov_workspace:

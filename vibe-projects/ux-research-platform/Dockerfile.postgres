@@ -1,0 +1,5 @@
+# Postgres + pgvector pinned to extension 0.8.2 on Postgres 18 (Debian trixie).
+# Required by `20260320120000_research_embedding_pgvector` (`CREATE EXTENSION vector`).
+FROM pgvector/pgvector:0.8.2-pg18-trixie
+
+COPY docker/postgres/docker-entrypoint-initdb.d/ /docker-entrypoint-initdb.d/

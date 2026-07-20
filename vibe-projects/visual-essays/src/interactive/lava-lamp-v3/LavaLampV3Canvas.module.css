@@ -1,0 +1,45 @@
+.scrollRoot {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #0f0e0d;
+  touch-action: pan-y;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.spacer {
+  position: relative;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hint {
+  position: fixed;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 42rem;
+  width: calc(100% - var(--space-lg) * 2);
+  margin: 0;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(232, 220, 210, 0.4);
+  text-align: center;
+  pointer-events: none;
+}

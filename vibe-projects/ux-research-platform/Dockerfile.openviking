@@ -1,0 +1,43 @@
+# Pin to Bookworm (same Debian generation as Node images) for predictable glibc/openssl patches.
+FROM python:3.11-slim-bookworm
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update -y \
+  && apt-get upgrade -y \
+  && apt-get install -y --no-install-recommends ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+# Toolchain first so bundled pip/wheel match patched expectations before OpenViking deps resolve.
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel
+
+# Pin via pip resolver; version can be overridden at build time:
+#   docker build --build-arg OPENVIKING_VERSION=... -f Dockerfile.openviking .
+ARG OPENVIKING_VERSION=
+RUN if [ -n "$OPENVIKING_VERSION" ]; then \
+      pip install --no-cache-dir "openviking==$OPENVIKING_VERSION"; \
+    else \
+      pip install --no-cache-dir openviking; \
+    fi
+
+# Override transitive pins where scanners flag CVEs (see docs/docker-image-security.md).
+RUN pip install --no-cache-dir --upgrade aiohttp python-dotenv \
+  && pip uninstall -y py 2>/dev/null || true
+
+COPY openviking/run_server.py /app/run_server.py
+
+# Default config at /etc/openviking/ov.conf (see OpenViking docs / OPENVIKING_CONFIG_FILE).
+RUN mkdir -p /etc/openviking
+COPY openviking/ov.conf.docker.example /etc/openviking/ov.conf
+
+ENV OPENVIKING_CONFIG_FILE=/etc/openviking/ov.conf
+
+EXPOSE 1933
+
+# Default for Docker / arm64 images: edit openviking/ov.conf.docker.example then docker compose build openviking
+# Note: OpenViking refuses to run `auth_mode=dev` on 0.0.0.0. In local docker we publish
+# 1933 to the host, so binding to localhost is fine.
+CMD ["python", "/app/run_server.py", "--host", "127.0.0.1", "--port", "1933", "--config", "/etc/openviking/ov.conf"]

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Festival App — Demo</title>
+    <link rel="stylesheet" href="../_shared/base.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <p class="sync">Last synced 2 min ago</p>
+      <h1>Now &amp; next</h1>
+    </header>
+    <main class="schedule" id="schedule"></main>
+    <div class="sheet-backdrop hidden" id="backdrop" aria-hidden="true"></div>
+    <aside
+      class="sheet hidden"
+      id="sheet"
+      role="dialog"
+      aria-labelledby="sheet-title"
+      aria-modal="true"
+    >
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h2 id="sheet-title"></h2>
+      <p class="sheet-meta" id="sheet-meta"></p>
+      <ul class="set-list" id="set-list"></ul>
+      <button type="button" class="sheet-close" id="close-sheet">Close</button>
+    </aside>
+    <script src="main.js"></script>
+  </body>
+</html>

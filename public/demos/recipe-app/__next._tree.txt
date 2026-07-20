@@ -1,0 +1,4 @@
+:HL["/demos/recipe-app/_next/static/chunks/06yh3i93x2g~g.css","style"]
+:HL["/demos/recipe-app/_next/static/media/cb065f3ef140709c-s.p.0g7x44k17s8f_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/recipe-app/_next/static/media/fba5a26ea33df6a3-s.p.0eehd8tgys7nv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"evoulYY-pKGo2lAkwBMxp"}

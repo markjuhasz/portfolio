@@ -1,0 +1,18 @@
+{
+  "status": 1,
+  "product": {
+    "code": "3017624010701",
+    "product_name": "Nutella",
+    "brands": "Ferrero",
+    "nutriscore_grade": "e",
+    "nova_group": "4",
+    "nutriments": {
+      "energy-kcal_100g": 539,
+      "fat_100g": 30.9,
+      "sugars_100g": 56.3
+    },
+    "additives_tags": ["en:e322"],
+    "allergens_tags": ["en:milk", "en:nuts", "en:soybeans"],
+    "ingredients_text": "Sugar, palm oil, hazelnuts..."
+  }
+}

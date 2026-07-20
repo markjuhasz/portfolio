@@ -1,0 +1,21 @@
+node_modules/
+.next/
+apps/*/.next/
+
+.env
+.env.local
+.env.docker
+
+dist/
+build/
+coverage/
+.turbo/
+.DS_Store
+
+# OpenViking local config + workspace (secrets + indexed data; see docs/openviking.md)
+openviking/ov.conf
+openviking/ov.conf.docker
+openviking/.workspace/
+
+# Local Docker buildx logs
+docker-build-arm64-*.log

@@ -1,0 +1,54 @@
+# Example: OpenViking in Docker + shared staging so ingest paths work across containers.
+#
+# Staging: worker/web write under /tmp/ux-platform-openviking/... (see prepareStagingDir
+# in apps/worker and apps/web). OpenViking must see the SAME path, so all services mount
+# the named volume "ux_ov_staging" at /tmp/ux-platform-openviking.
+#
+# Workspace: OpenViking persistent data (ov.conf storage.workspace) — mount only on openviking.
+#
+# Setup:
+# 1. Copy openviking/ov.conf.example -> openviking/ov.conf (gitignored).
+# 2. In ov.conf set "storage"."workspace" to the container path below, e.g. /var/lib/openviking
+# 3. Point embedding.dense / vlm at APIs reachable FROM the openviking container
+#    (Ollama on host: http://host.docker.internal:11434/v1 on Docker Desktop).
+# 4. Merge with your app compose OR run both files:
+#      docker compose -f docker-compose.safe.yml -f docker-compose.openviking.example.yml up -d
+# 5. Add the two volume lines + OPENVIKING_URL to your web (and worker) service definitions
+#    if they are not in this file (see comments at bottom).
+
+services:
+  openviking:
+    image: python:3.11-slim
+    ports:
+      - "127.0.0.1:1933:1933"
+    volumes:
+      - ./openviking/ov.conf:/config/ov.conf:ro
+      - ux_ov_staging:/tmp/ux-platform-openviking
+      - ux_ov_workspace:/var/lib/openviking
+      - .:/repo:ro
+    working_dir: /repo
+    command:
+      - sh
+      - -c
+      - >-
+        pip install --no-cache-dir openviking &&
+        python openviking/run_server.py --host 0.0.0.0 --port 1933 --config /config/ov.conf
+
+volumes:
+  ux_ov_staging:
+  ux_ov_workspace:
+
+# --- Add to your existing `web` and `worker` services (same compose project) ---
+#
+#   volumes:
+#     - ux_ov_staging:/tmp/ux-platform-openviking
+#   environment:
+#     OPENVIKING_ENABLED: "true"
+#     OPENVIKING_URL: http://openviking:1933
+#     OPENVIKING_API_KEY: <root or user key>
+#     OPENVIKING_ACCOUNT: ux-platform
+#     OPENVIKING_USER: local
+#
+# Linux engine without host.docker.internal: add to openviking (and web if needed):
+#   extra_hosts:
+#     - "host.docker.internal:host-gateway"

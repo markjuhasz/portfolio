@@ -1,0 +1,56 @@
+.slot {
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.intro {
+  margin: 0 0 var(--space-md);
+  font-style: italic;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.toggle {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.modeBtn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 999px;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.modeBtn:hover {
+  color: var(--text);
+}
+
+.modeBtnActive {
+  border-color: var(--essay-accent, var(--accent));
+  color: var(--text);
+  background: rgba(196, 92, 74, 0.15);
+}
+
+.loading {
+  min-height: min(85vh, 920px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.missing {
+  color: var(--text-muted);
+  font-style: italic;
+}

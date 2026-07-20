@@ -1,0 +1,33 @@
+.article {
+  --essay-accent: var(--accent);
+  --essay-accent-muted: #e8b4a8;
+  --essay-surface: var(--bg-elevated);
+}
+
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.back:hover {
+  color: var(--essay-accent, var(--accent));
+}
+
+.body {
+  font-size: 1.05rem;
+}
+
+.loading {
+  font-style: italic;
+  color: var(--text-muted);
+}

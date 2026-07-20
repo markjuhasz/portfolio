@@ -1,0 +1,30 @@
+[
+  {
+    "ean": "3017624010701",
+    "price_huf": 2099,
+    "availability_confidence": 0.9,
+    "aisle_category": "pantry",
+    "seasonal_score": null
+  },
+  {
+    "ean": "5449000000996",
+    "price_huf": 379,
+    "availability_confidence": 0.94,
+    "aisle_category": "drinks",
+    "seasonal_score": null
+  },
+  {
+    "ean": "8715724001013",
+    "price_huf": 699,
+    "availability_confidence": 0.87,
+    "aisle_category": "dairy",
+    "seasonal_score": null
+  },
+  {
+    "ean": "4001726001005",
+    "price_huf": 849,
+    "availability_confidence": 0.89,
+    "aisle_category": "bakery",
+    "seasonal_score": null
+  }
+]

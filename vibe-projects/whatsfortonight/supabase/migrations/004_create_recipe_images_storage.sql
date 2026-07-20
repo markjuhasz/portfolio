@@ -1,0 +1,19 @@
+-- Migration: Create Recipe Images Storage Bucket
+-- Note: Storage buckets must be created in the Supabase Dashboard or via the Storage API
+-- This migration documents the expected bucket name: 'recipe-images'
+--
+-- To create the bucket manually:
+-- 1. Go to Supabase Dashboard > Storage
+-- 2. Click "New bucket"
+-- 3. Name: recipe-images
+-- 4. Public bucket: Yes (to allow public access to recipe images)
+-- 5. File size limit: 5MB
+-- 6. Allowed MIME types: image/jpeg, image/jpg, image/png, image/webp, image/gif
+--
+-- Storage policies are managed via the Supabase Dashboard or Storage API
+-- Recommended policies:
+-- - INSERT: Authenticated users can upload images
+-- - SELECT: Public read access (anyone can view images)
+-- - UPDATE: Only the user who uploaded the image can update it
+-- - DELETE: Only the user who uploaded the image can delete it
+

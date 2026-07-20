@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="UX Research Platform preview">
+  <rect width="800" height="500" fill="hsl(220 20% 97%)"/>
+  <text x="48" y="56" fill="hsl(224 30% 14%)" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Research projects</text>
+  <text x="48" y="84" fill="hsl(220 10% 46%)" font-family="system-ui, sans-serif" font-size="14">Find insights in minutes, not meetings</text>
+  <rect x="48" y="108" width="704" height="44" rx="10" fill="#fff" stroke="hsl(220 14% 90%)"/>
+  <text x="64" y="136" fill="hsl(220 10% 46%)" font-family="system-ui" font-size="14">Search by title, method, or area&</text>
+  <rect x="48" y="172" width="72" height="28" rx="14" fill="hsl(248 58% 52%)"/>
+  <text x="84" y="191" fill="#fff" font-family="system-ui" font-size="12" font-weight="500" text-anchor="middle">All</text>
+  <rect x="128" y="172" width="88" height="28" rx="14" fill="#fff" stroke="hsl(220 14% 90%)"/>
+  <text x="172" y="191" fill="hsl(220 10% 46%)" font-family="system-ui" font-size="12" text-anchor="middle">Interview</text>
+  <rect x="48" y="220" width="704" height="72" rx="12" fill="#fff" stroke="hsl(220 14% 90%)"/>
+  <text x="64" y="248" fill="hsl(224 30% 14%)" font-family="system-ui" font-size="15" font-weight="600">Checkout drop-off interviews</text>
+  <text x="64" y="272" fill="hsl(220 10% 46%)" font-family="system-ui" font-size="13">Interview · Commerce · active</text>
+  <rect x="48" y="304" width="704" height="72" rx="12" fill="#fff" stroke="hsl(220 14% 90%)"/>
+  <text x="64" y="332" fill="hsl(224 30% 14%)" font-family="system-ui" font-size="15" font-weight="600">Onboarding diary study</text>
+  <text x="64" y="356" fill="hsl(220 10% 46%)" font-family="system-ui" font-size="13">Diary · Growth · active</text>
+</svg>

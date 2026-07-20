@@ -1,0 +1,34 @@
+{
+  "name": "@ux-platform/db",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./src/stable-quote-id": "./dist/stable-quote-id.js",
+    "./src/evidence-graph-sync": "./dist/evidence-graph-sync.js",
+    "./src/chunk-evidence": "./dist/chunk-evidence.js",
+    "./src/project-activity": "./dist/project-activity.js",
+    "./src/project-memory-staging": "./dist/project-memory-staging.js",
+    "./src/project-memory-digest": "./dist/project-memory-digest.js",
+    "./src/openviking-memory-caps": "./dist/openviking-memory-caps.js",
+    "./src/artifact-retrieval": "./dist/artifact-retrieval.js",
+    "./src/unified-project-retrieval": "./dist/unified-project-retrieval.js",
+    "./src/workflow-artifact-format": "./dist/workflow-artifact-format.js",
+    "./src/synthesis-job-artifact-digest": "./dist/synthesis-job-artifact-digest.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "seed": "prisma db seed"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.20.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.20.0",
+    "typescript": "^5.6.0"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.cjs"
+  }
+}

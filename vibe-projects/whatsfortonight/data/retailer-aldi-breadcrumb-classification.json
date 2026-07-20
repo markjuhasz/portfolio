@@ -1,0 +1,1162 @@
+[
+  {
+    "label": "10 db-os",
+    "category": "meta"
+  },
+  {
+    "label": "12 százalékos",
+    "category": "meta"
+  },
+  {
+    "label": "15-30 db-os",
+    "category": "meta"
+  },
+  {
+    "label": "20 százalékos",
+    "category": "meta"
+  },
+  {
+    "label": "6 db-os",
+    "category": "meta"
+  },
+  {
+    "label": "Ablaktisztító",
+    "category": "non_food"
+  },
+  {
+    "label": "Ajakápolás",
+    "category": "non_food"
+  },
+  {
+    "label": "Alkoholmentes sör",
+    "category": "drink"
+  },
+  {
+    "label": "Alkoholos pezsgő",
+    "category": "drink"
+  },
+  {
+    "label": "Alma és körte",
+    "category": "food"
+  },
+  {
+    "label": "Alutálcás",
+    "category": "non_food"
+  },
+  {
+    "label": "Arcápolás",
+    "category": "non_food"
+  },
+  {
+    "label": "Aszalt gyümölcs",
+    "category": "food"
+  },
+  {
+    "label": "Baba törlőkendő",
+    "category": "non_food"
+  },
+  {
+    "label": "Balzsam, pakolás",
+    "category": "non_food"
+  },
+  {
+    "label": "Baromfi",
+    "category": "food"
+  },
+  {
+    "label": "Bonbon",
+    "category": "food"
+  },
+  {
+    "label": "Borotva, borotvapenge",
+    "category": "non_food"
+  },
+  {
+    "label": "Borotválkozás utáni arcápoló",
+    "category": "non_food"
+  },
+  {
+    "label": "Bors",
+    "category": "food"
+  },
+  {
+    "label": "Brandy",
+    "category": "drink"
+  },
+  {
+    "label": "Brokkoli, káposzta, karfiol",
+    "category": "food"
+  },
+  {
+    "label": "Burgonya",
+    "category": "food"
+  },
+  {
+    "label": "Burgonyafélék",
+    "category": "food"
+  },
+  {
+    "label": "Bébi desszert",
+    "category": "food"
+  },
+  {
+    "label": "Bébiétel",
+    "category": "food"
+  },
+  {
+    "label": "Búzadara, kukoricadara",
+    "category": "food"
+  },
+  {
+    "label": "Búzafinomliszt",
+    "category": "food"
+  },
+  {
+    "label": "Chipsek",
+    "category": "food"
+  },
+  {
+    "label": "Cider",
+    "category": "drink"
+  },
+  {
+    "label": "Citromlevek",
+    "category": "drink"
+  },
+  {
+    "label": "Citrusfélék és kiwi",
+    "category": "food"
+  },
+  {
+    "label": "Csirkehús",
+    "category": "food"
+  },
+  {
+    "label": "Csokikrémek, nutella",
+    "category": "food"
+  },
+  {
+    "label": "Cukkini, padlizsán, tökféle",
+    "category": "food"
+  },
+  {
+    "label": "Darabos szappan",
+    "category": "non_food"
+  },
+  {
+    "label": "Desszertek",
+    "category": "food"
+  },
+  {
+    "label": "Dobozos jégkrém",
+    "category": "food"
+  },
+  {
+    "label": "Dobozos margarin",
+    "category": "food"
+  },
+  {
+    "label": "Durumtészta",
+    "category": "food"
+  },
+  {
+    "label": "Déligyümölcs",
+    "category": "food"
+  },
+  {
+    "label": "Egyéb",
+    "category": "unknown"
+  },
+  {
+    "label": "Egyéb alkoholos italok",
+    "category": "drink"
+  },
+  {
+    "label": "Egyéb cikkek",
+    "category": "unknown"
+  },
+  {
+    "label": "Egyéb desszert",
+    "category": "food"
+  },
+  {
+    "label": "Egyéb felvágott",
+    "category": "food"
+  },
+  {
+    "label": "Egyéb háztartási cikkek",
+    "category": "non_food"
+  },
+  {
+    "label": "Egyéb készételek",
+    "category": "food"
+  },
+  {
+    "label": "Egyéb lisztek",
+    "category": "food"
+  },
+  {
+    "label": "Egyéb takarítóeszköz",
+    "category": "non_food"
+  },
+  {
+    "label": "Egyéb tartós pékáru",
+    "category": "food"
+  },
+  {
+    "label": "Egyéb tészták",
+    "category": "food"
+  },
+  {
+    "label": "Egyéb túró",
+    "category": "food"
+  },
+  {
+    "label": "Egyéb állatok eledelei",
+    "category": "non_food"
+  },
+  {
+    "label": "Energiaitalok",
+    "category": "drink"
+  },
+  {
+    "label": "Fagyasztott gyümölcs",
+    "category": "food"
+  },
+  {
+    "label": "Fagyasztott zöldség",
+    "category": "food"
+  },
+  {
+    "label": "Fehércsokoládé",
+    "category": "food"
+  },
+  {
+    "label": "Felszerelés",
+    "category": "non_food"
+  },
+  {
+    "label": "Felvágott, kolbász, virsli",
+    "category": "food"
+  },
+  {
+    "label": "Filteres teák",
+    "category": "drink"
+  },
+  {
+    "label": "Fogkefe",
+    "category": "non_food"
+  },
+  {
+    "label": "Fogkrém",
+    "category": "non_food"
+  },
+  {
+    "label": "Folyami és édesvizi halak",
+    "category": "food"
+  },
+  {
+    "label": "Friss kenyér",
+    "category": "food"
+  },
+  {
+    "label": "Friss tej",
+    "category": "food"
+  },
+  {
+    "label": "Félkemény sajt",
+    "category": "food"
+  },
+  {
+    "label": "Félszáraz vörösbor",
+    "category": "drink"
+  },
+  {
+    "label": "Félédes fehérbor",
+    "category": "drink"
+  },
+  {
+    "label": "Félédes rozébor",
+    "category": "drink"
+  },
+  {
+    "label": "Félédes vörösbor",
+    "category": "drink"
+  },
+  {
+    "label": "Férfi dezodor, stift",
+    "category": "non_food"
+  },
+  {
+    "label": "Férfi sampon",
+    "category": "non_food"
+  },
+  {
+    "label": "Férfi tusfürdő",
+    "category": "non_food"
+  },
+  {
+    "label": "Fürdőszobai tisztítószerek",
+    "category": "non_food"
+  },
+  {
+    "label": "Füstölt termékek",
+    "category": "food"
+  },
+  {
+    "label": "Főzőtejszín, főzőkrém",
+    "category": "food"
+  },
+  {
+    "label": "Fűszerek",
+    "category": "food"
+  },
+  {
+    "label": "Fűszerkeverék, pác",
+    "category": "food"
+  },
+  {
+    "label": "Fűszernövények",
+    "category": "food"
+  },
+  {
+    "label": "Gabonapehely",
+    "category": "food"
+  },
+  {
+    "label": "Gin",
+    "category": "drink"
+  },
+  {
+    "label": "Gomba",
+    "category": "food"
+  },
+  {
+    "label": "Gombóc, nudli, derelye",
+    "category": "food"
+  },
+  {
+    "label": "Grill sajtok",
+    "category": "food"
+  },
+  {
+    "label": "Grill és főzőkolbász",
+    "category": "food"
+  },
+  {
+    "label": "Gumicukor",
+    "category": "food"
+  },
+  {
+    "label": "Gumikesztyű",
+    "category": "non_food"
+  },
+  {
+    "label": "Gyermek sampon",
+    "category": "non_food"
+  },
+  {
+    "label": "Gyümölcs- konzerv",
+    "category": "food"
+  },
+  {
+    "label": "Gyümölcsital, gyümölcslé",
+    "category": "drink"
+  },
+  {
+    "label": "Gépi mosogatáshoz",
+    "category": "non_food"
+  },
+  {
+    "label": "Habspray",
+    "category": "food"
+  },
+  {
+    "label": "Habtejszín, habalap",
+    "category": "food"
+  },
+  {
+    "label": "Habzó bor",
+    "category": "drink"
+  },
+  {
+    "label": "Hagyma, fokhagyma",
+    "category": "food"
+  },
+  {
+    "label": "Hajformázók",
+    "category": "non_food"
+  },
+  {
+    "label": "Halak",
+    "category": "food"
+  },
+  {
+    "label": "Halkonzervek",
+    "category": "food"
+  },
+  {
+    "label": "Halrudak",
+    "category": "food"
+  },
+  {
+    "label": "Hideg saláták, krémek",
+    "category": "food"
+  },
+  {
+    "label": "Hurka",
+    "category": "food"
+  },
+  {
+    "label": "Háztartási csomagolók",
+    "category": "non_food"
+  },
+  {
+    "label": "Húskonzervek",
+    "category": "food"
+  },
+  {
+    "label": "Hüvelyes és egyéb köretek",
+    "category": "food"
+  },
+  {
+    "label": "Illóolajok és gyertyák",
+    "category": "non_food"
+  },
+  {
+    "label": "Instant főétel",
+    "category": "food"
+  },
+  {
+    "label": "Instant kávék és kiegészítők",
+    "category": "drink"
+  },
+  {
+    "label": "Instant levesek és tészták",
+    "category": "food"
+  },
+  {
+    "label": "Jegesteák, limonádék",
+    "category": "drink"
+  },
+  {
+    "label": "Joghurtital",
+    "category": "drink"
+  },
+  {
+    "label": "Jutalomfalatok",
+    "category": "non_food"
+  },
+  {
+    "label": "Kakaó és italporok",
+    "category": "food"
+  },
+  {
+    "label": "Kaukázusi kefir, író",
+    "category": "food"
+  },
+  {
+    "label": "Keksz",
+    "category": "food"
+  },
+  {
+    "label": "Kemény cukorka",
+    "category": "food"
+  },
+  {
+    "label": "Kemény sajt",
+    "category": "food"
+  },
+  {
+    "label": "Ketchup",
+    "category": "food"
+  },
+  {
+    "label": "Kiegészítők",
+    "category": "unknown"
+  },
+  {
+    "label": "Kifli, bagett",
+    "category": "food"
+  },
+  {
+    "label": "Kis gyümölcslevek",
+    "category": "drink"
+  },
+  {
+    "label": "Kisüveges vizek",
+    "category": "drink"
+  },
+  {
+    "label": "Kisüveges üdítőitalok",
+    "category": "drink"
+  },
+  {
+    "label": "Koktélok",
+    "category": "drink"
+  },
+  {
+    "label": "Kolbász",
+    "category": "food"
+  },
+  {
+    "label": "Konyhai papíráru",
+    "category": "non_food"
+  },
+  {
+    "label": "Konyhai tisztítószerek",
+    "category": "non_food"
+  },
+  {
+    "label": "Konzerv",
+    "category": "food"
+  },
+  {
+    "label": "Konzerv Készételek",
+    "category": "food"
+  },
+  {
+    "label": "Kristálycukor",
+    "category": "food"
+  },
+  {
+    "label": "Krémtúró",
+    "category": "food"
+  },
+  {
+    "label": "Kukoricapehely",
+    "category": "food"
+  },
+  {
+    "label": "Kávékapszulák",
+    "category": "drink"
+  },
+  {
+    "label": "Kávétejszín, sűrített tej",
+    "category": "food"
+  },
+  {
+    "label": "Kényelmi ételek",
+    "category": "food"
+  },
+  {
+    "label": "Kész tészták",
+    "category": "food"
+  },
+  {
+    "label": "Készétel",
+    "category": "food"
+  },
+  {
+    "label": "Kétszersült",
+    "category": "food"
+  },
+  {
+    "label": "Kéz- és lábápolás",
+    "category": "non_food"
+  },
+  {
+    "label": "Kézi Mosogatás",
+    "category": "non_food"
+  },
+  {
+    "label": "Kókuszolaj",
+    "category": "food"
+  },
+  {
+    "label": "Körözött",
+    "category": "food"
+  },
+  {
+    "label": "Középső sor",
+    "category": "non_food"
+  },
+  {
+    "label": "Lefolyótisztító szer",
+    "category": "non_food"
+  },
+  {
+    "label": "Lekvárok",
+    "category": "food"
+  },
+  {
+    "label": "Leveskocka, levesbetét",
+    "category": "food"
+  },
+  {
+    "label": "Levestészta",
+    "category": "food"
+  },
+  {
+    "label": "Leveszöldség",
+    "category": "food"
+  },
+  {
+    "label": "Likőr",
+    "category": "drink"
+  },
+  {
+    "label": "Lisztkeverék",
+    "category": "food"
+  },
+  {
+    "label": "Lágy sajt",
+    "category": "food"
+  },
+  {
+    "label": "Légfrissítő",
+    "category": "non_food"
+  },
+  {
+    "label": "Majonéz",
+    "category": "food"
+  },
+  {
+    "label": "Marha",
+    "category": "food"
+  },
+  {
+    "label": "Mascarpone",
+    "category": "food"
+  },
+  {
+    "label": "Mosószer",
+    "category": "non_food"
+  },
+  {
+    "label": "Mosószer- kapszula",
+    "category": "non_food"
+  },
+  {
+    "label": "Mustár",
+    "category": "food"
+  },
+  {
+    "label": "Májas",
+    "category": "food"
+  },
+  {
+    "label": "Májasok",
+    "category": "food"
+  },
+  {
+    "label": "Mártások, paszták",
+    "category": "food"
+  },
+  {
+    "label": "Méz, szirupok",
+    "category": "food"
+  },
+  {
+    "label": "Müzli, granola",
+    "category": "food"
+  },
+  {
+    "label": "Müzliszelet, gyümölcsszelet",
+    "category": "food"
+  },
+  {
+    "label": "Nagyüveges vizek",
+    "category": "drink"
+  },
+  {
+    "label": "Nagyüveges ízesített vizek",
+    "category": "drink"
+  },
+  {
+    "label": "Nagyüveges üdítőitalok",
+    "category": "drink"
+  },
+  {
+    "label": "Napraforgó Étolaj",
+    "category": "food"
+  },
+  {
+    "label": "Natúr joghurt",
+    "category": "food"
+  },
+  {
+    "label": "Natúr kefir",
+    "category": "food"
+  },
+  {
+    "label": "Natúr magvak",
+    "category": "food"
+  },
+  {
+    "label": "Nápolyi, csokiszelet",
+    "category": "food"
+  },
+  {
+    "label": "Növényi joghurt, krém",
+    "category": "food"
+  },
+  {
+    "label": "Növényi sajt",
+    "category": "food"
+  },
+  {
+    "label": "Növényi tej",
+    "category": "food"
+  },
+  {
+    "label": "Női dezodor, stift",
+    "category": "non_food"
+  },
+  {
+    "label": "Női parfüm",
+    "category": "non_food"
+  },
+  {
+    "label": "Női sampon, szárazsampon",
+    "category": "non_food"
+  },
+  {
+    "label": "Női szőrtelenítés",
+    "category": "non_food"
+  },
+  {
+    "label": "Női és családi tusfürdő",
+    "category": "non_food"
+  },
+  {
+    "label": "Olívaolaj",
+    "category": "food"
+  },
+  {
+    "label": "Panírmorzsák",
+    "category": "food"
+  },
+  {
+    "label": "Paprika",
+    "category": "food"
+  },
+  {
+    "label": "Papírzsebkendő",
+    "category": "non_food"
+  },
+  {
+    "label": "Paradicsom, paprika, uborka",
+    "category": "food"
+  },
+  {
+    "label": "Pattogatott kukoricák",
+    "category": "food"
+  },
+  {
+    "label": "Pelenka",
+    "category": "non_food"
+  },
+  {
+    "label": "Piskóta",
+    "category": "food"
+  },
+  {
+    "label": "Pita, tortilla",
+    "category": "food"
+  },
+  {
+    "label": "Pizza",
+    "category": "food"
+  },
+  {
+    "label": "Porcukor",
+    "category": "food"
+  },
+  {
+    "label": "Puding",
+    "category": "food"
+  },
+  {
+    "label": "Puha cukorka",
+    "category": "food"
+  },
+  {
+    "label": "Pálcikás és tölcséres jégkrém",
+    "category": "food"
+  },
+  {
+    "label": "Pálinka",
+    "category": "drink"
+  },
+  {
+    "label": "Párizsi",
+    "category": "food"
+  },
+  {
+    "label": "Reszelt sajt",
+    "category": "food"
+  },
+  {
+    "label": "Retekfélék, torma",
+    "category": "food"
+  },
+  {
+    "label": "Rizs",
+    "category": "food"
+  },
+  {
+    "label": "Rovar- és növényirtó",
+    "category": "non_food"
+  },
+  {
+    "label": "Rum",
+    "category": "drink"
+  },
+  {
+    "label": "Rágógumi",
+    "category": "non_food"
+  },
+  {
+    "label": "Rétesliszt",
+    "category": "food"
+  },
+  {
+    "label": "Sajtkrém",
+    "category": "food"
+  },
+  {
+    "label": "Sajtok, zöldségek",
+    "category": "food"
+  },
+  {
+    "label": "Saláták",
+    "category": "food"
+  },
+  {
+    "label": "Savanyúságok, olívabogyó",
+    "category": "food"
+  },
+  {
+    "label": "Sebtapaszok, gézlapok",
+    "category": "non_food"
+  },
+  {
+    "label": "Sertés",
+    "category": "food"
+  },
+  {
+    "label": "Sertés- és marhahús",
+    "category": "food"
+  },
+  {
+    "label": "Sonka",
+    "category": "food"
+  },
+  {
+    "label": "Sportitalok",
+    "category": "drink"
+  },
+  {
+    "label": "Szalonna, bacon",
+    "category": "food"
+  },
+  {
+    "label": "Szalámi",
+    "category": "food"
+  },
+  {
+    "label": "Szappan, kézfertőtlenítő",
+    "category": "non_food"
+  },
+  {
+    "label": "Szeletelt sajt",
+    "category": "food"
+  },
+  {
+    "label": "Szemes kávék",
+    "category": "drink"
+  },
+  {
+    "label": "Szemeteszsák",
+    "category": "non_food"
+  },
+  {
+    "label": "Szendvicskrém",
+    "category": "food"
+  },
+  {
+    "label": "Szivacs, törlőkendő",
+    "category": "non_food"
+  },
+  {
+    "label": "Szájvíz",
+    "category": "non_food"
+  },
+  {
+    "label": "Száraz fehérbor",
+    "category": "drink"
+  },
+  {
+    "label": "Száraz rozébor",
+    "category": "drink"
+  },
+  {
+    "label": "Száraz vörösbor",
+    "category": "drink"
+  },
+  {
+    "label": "Száraztáp",
+    "category": "non_food"
+  },
+  {
+    "label": "Szószok",
+    "category": "food"
+  },
+  {
+    "label": "Szörpök",
+    "category": "drink"
+  },
+  {
+    "label": "Szőlő és bogyós gyümölcs",
+    "category": "food"
+  },
+  {
+    "label": "Szőlőcukor",
+    "category": "food"
+  },
+  {
+    "label": "Só",
+    "category": "food"
+  },
+  {
+    "label": "Sós",
+    "category": "food"
+  },
+  {
+    "label": "Sós magok",
+    "category": "food"
+  },
+  {
+    "label": "Sós pékáru",
+    "category": "food"
+  },
+  {
+    "label": "Sós rágcsák",
+    "category": "food"
+  },
+  {
+    "label": "Sós sütemények",
+    "category": "food"
+  },
+  {
+    "label": "Sörök",
+    "category": "drink"
+  },
+  {
+    "label": "Sütemények, desszert",
+    "category": "food"
+  },
+  {
+    "label": "Sütés alapanyagok",
+    "category": "food"
+  },
+  {
+    "label": "Sütőmargarin",
+    "category": "food"
+  },
+  {
+    "label": "Tampon",
+    "category": "non_food"
+  },
+  {
+    "label": "Tartós kenyér",
+    "category": "food"
+  },
+  {
+    "label": "Tartós tej",
+    "category": "food"
+  },
+  {
+    "label": "Tehéntúró",
+    "category": "food"
+  },
+  {
+    "label": "Tejberizs",
+    "category": "food"
+  },
+  {
+    "label": "Tejcsokoládé",
+    "category": "food"
+  },
+  {
+    "label": "Tejital, jegeskávé",
+    "category": "drink"
+  },
+  {
+    "label": "Tejporok",
+    "category": "food"
+  },
+  {
+    "label": "Tejszelet",
+    "category": "food"
+  },
+  {
+    "label": "Tenger gyümölcsei",
+    "category": "food"
+  },
+  {
+    "label": "Tengerihalak",
+    "category": "food"
+  },
+  {
+    "label": "Tepertő",
+    "category": "food"
+  },
+  {
+    "label": "Testápolás",
+    "category": "non_food"
+  },
+  {
+    "label": "Tisztasági betét, intim betét",
+    "category": "non_food"
+  },
+  {
+    "label": "Toalett papír",
+    "category": "non_food"
+  },
+  {
+    "label": "Tojásos tészták",
+    "category": "food"
+  },
+  {
+    "label": "Torma",
+    "category": "food"
+  },
+  {
+    "label": "Tészták és baguettek",
+    "category": "food"
+  },
+  {
+    "label": "Tökmagolaj",
+    "category": "food"
+  },
+  {
+    "label": "Törlőkendők",
+    "category": "non_food"
+  },
+  {
+    "label": "Túródesszert",
+    "category": "food"
+  },
+  {
+    "label": "Vaj",
+    "category": "food"
+  },
+  {
+    "label": "Vajkrém",
+    "category": "food"
+  },
+  {
+    "label": "Vattakorong, fültisztító pálcika",
+    "category": "non_food"
+  },
+  {
+    "label": "Virsli",
+    "category": "food"
+  },
+  {
+    "label": "Virsli jellegű készítmények",
+    "category": "food"
+  },
+  {
+    "label": "Vitaminok, kiegészítők",
+    "category": "non_food"
+  },
+  {
+    "label": "Vodka",
+    "category": "drink"
+  },
+  {
+    "label": "WC-tisztító szer",
+    "category": "non_food"
+  },
+  {
+    "label": "Whiskey",
+    "category": "drink"
+  },
+  {
+    "label": "Zabkása, zabpehely",
+    "category": "food"
+  },
+  {
+    "label": "Zsemle",
+    "category": "food"
+  },
+  {
+    "label": "Zsír",
+    "category": "food"
+  },
+  {
+    "label": "Zöldségkeverék",
+    "category": "food"
+  },
+  {
+    "label": "Zöldségkonzerv",
+    "category": "food"
+  },
+  {
+    "label": "speciális cukrok",
+    "category": "food"
+  },
+  {
+    "label": "Általános tisztítószer",
+    "category": "non_food"
+  },
+  {
+    "label": "Édes",
+    "category": "drink"
+  },
+  {
+    "label": "Édes fehérbor",
+    "category": "drink"
+  },
+  {
+    "label": "Édes pékáru",
+    "category": "food"
+  },
+  {
+    "label": "Édesítőszerek",
+    "category": "food"
+  },
+  {
+    "label": "Étcsokoládé",
+    "category": "food"
+  },
+  {
+    "label": "Ételalapok",
+    "category": "food"
+  },
+  {
+    "label": "Ételecet",
+    "category": "food"
+  },
+  {
+    "label": "Ételízesítők",
+    "category": "food"
+  },
+  {
+    "label": "Ízesített joghurt",
+    "category": "food"
+  },
+  {
+    "label": "Öblítő",
+    "category": "non_food"
+  },
+  {
+    "label": "Ömlesztett sajt",
+    "category": "food"
+  },
+  {
+    "label": "Öntetek",
+    "category": "food"
+  },
+  {
+    "label": "Öntetek, puding- és fagylaltpor",
+    "category": "food"
+  },
+  {
+    "label": "Őrölt kávék",
+    "category": "drink"
+  }
+]

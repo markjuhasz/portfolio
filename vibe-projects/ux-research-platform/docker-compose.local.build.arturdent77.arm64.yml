@@ -1,0 +1,34 @@
+# Build overlay: build web + worker images for linux/arm64 with ArturDent77 naming.
+#
+# Usage:
+#
+#   docker compose ^
+#     -f docker-compose.local.yml ^
+#     -f docker-compose.local.build.arturdent77.arm64.yml ^
+#     up -d --build
+#
+# Optional (offline networking overlay):
+#
+#   docker compose ^
+#     -f docker-compose.local.yml ^
+#     -f docker-compose.local.build.arturdent77.arm64.yml ^
+#     -f docker-compose.local.offline.yml ^
+#     up -d --build
+#
+services:
+  web:
+    image: arturdent77/ux_research:web-arm64
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      platforms:
+        - linux/arm64
+
+  worker:
+    image: arturdent77/ux_research:worker-arm64
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      platforms:
+        - linux/arm64
+

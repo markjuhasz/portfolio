@@ -1,0 +1,1103 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector(schema: "public")]
+}
+
+model User {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  authProviderUserId String @unique
+  name               String?
+  email              String  @unique
+
+  memberships OrganizationMembership[]
+
+  documentsCreated ProjectDocument[] @relation("ProjectDocumentCreatedBy")
+}
+
+model Organization {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  archivedAt DateTime?
+
+  name      String
+  slug      String  @unique
+
+  projects       Project[]
+  memberships    OrganizationMembership[]
+  dataSources    DataSource[]
+  participants   Participant[]
+  feedbackItems  FeedbackItem[]
+}
+
+model OrganizationMembership {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  organizationId String
+
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+
+  role   String
+  status String
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  archivedAt  DateTime?
+
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  organizationId String
+
+  name            String
+  slug            String
+  status          String
+  productArea     String?
+  ownerUserId     String?
+  summary         String?
+  lastActivityAt  DateTime?
+
+  readme        ProjectReadme?
+  participants  Participant[]
+  interviews    Interview[]
+  observations  Observation[]
+  themes          Theme[]
+  roadmapItems  RoadmapItem[]
+  recommendations Recommendation[]
+  highlights    Highlight[]
+  feedbackItems FeedbackItem[]
+  manualEvidences ManualEvidence[]
+  analysisChunks AnalysisChunk[]
+  codes          Code[]
+  codeGroups     CodeGroup[]
+  codeGroupMemberships CodeGroupMembership[]
+  codeGroupEdges CodeGroupEdge[]
+  codeCooccurrenceStats CodeCooccurrenceStat[]
+  codeSuggestions CodeSuggestion[]
+  evidenceLinks EvidenceLink[]
+  synthesisJobs SynthesisJob[]
+  documents    ProjectDocument[]
+  researchEmbeddings ResearchEmbedding[]
+  codebooks        Codebook[]
+  codebookExampleChunks CodebookExampleChunk[]
+  researchPlans   ResearchPlan[]
+  personas        Persona[]
+  journeySteps    JourneyStep[]
+  usabilityTasks  UsabilityTask[]
+  iaTrees         IaTree[]
+  draftThemes     DraftTheme[]
+  surveyTemplates SurveyTemplate[]
+  surveyInstances SurveyInstance[]
+  surveyEvidences SurveyEvidence[]
+
+  activities ProjectActivity[]
+  artifactRetrievalChunks ArtifactRetrievalChunk[]
+  feedbackSourceTypes FeedbackSourceType[]
+}
+
+/// Append-only project timeline for OpenViking memory digest and chat overview.
+model ProjectActivity {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  kind       String
+  entityType String?
+  entityId   String?
+  summary    String @db.VarChar(512)
+  payload    Json?
+
+  @@index([projectId, createdAt(sort: Desc)])
+}
+
+model ProjectReadme {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String  @unique
+
+  currentRevision   ProjectReadmeRevision? @relation("CurrentReadmeRevision", fields: [currentRevisionId], references: [id])
+  currentRevisionId String? @unique
+
+  revisions   ProjectReadmeRevision[]
+  suggestions ProjectReadmeSuggestion[]
+}
+
+model ProjectReadmeSuggestion {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  readme   ProjectReadme @relation(fields: [projectReadmeId], references: [id], onDelete: Cascade)
+  projectReadmeId String
+
+  suggestedTitle        String?
+  suggestedContentMarkdown String
+  changeSummary         String?
+  status                String   // "pending" | "accepted" | "rejected"
+  source                String   // e.g. "ai" | "manual"
+
+  // Optional evidence: theme, insight, interview, etc.
+  fromEntityType String?
+  fromEntityId   String?
+}
+
+model ProjectReadmeRevision {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  readme   ProjectReadme @relation(fields: [projectReadmeId], references: [id])
+  projectReadmeId String
+
+  versionNumber Int
+  title         String
+  contentMarkdown String
+  changeSummary   String?
+  source          String
+
+  currentFor ProjectReadme? @relation("CurrentReadmeRevision")
+}
+
+model Participant {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  archivedAt DateTime?
+
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  organizationId String
+
+  project   Project? @relation(fields: [projectId], references: [id])
+  projectId String?
+
+  displayName String?
+  email       String?
+
+  roleTitle         String?
+  department        String?
+  location          String?
+  productExperience String?
+  usageContext      String? @db.Text
+  internalNotes     String? @db.Text
+
+  persona   Persona? @relation(fields: [personaId], references: [id], onDelete: SetNull)
+  personaId String?
+
+  interviews InterviewParticipant[]
+  analysisChunks AnalysisChunk[]
+}
+
+model Interview {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  archivedAt DateTime?
+
+  /// Optional human-readable title for the interview
+  title String?
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  status      String
+  scheduledAt DateTime?
+  startedAt   DateTime?
+  endedAt     DateTime?
+
+  summaryText String?
+
+  recordings  Recording[]
+  transcripts Transcript[]
+  highlights  Highlight[]
+  /// Session chunks; optional FK so the same table can anchor feedback-only sessions.
+  analysisChunks AnalysisChunk[]
+  participants InterviewParticipant[]
+}
+
+model InterviewParticipant {
+  interview   Interview  @relation(fields: [interviewId], references: [id])
+  interviewId String
+
+  participant   Participant @relation(fields: [participantId], references: [id])
+  participantId String
+
+  @@id([interviewId, participantId])
+}
+
+model Recording {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  interview   Interview @relation(fields: [interviewId], references: [id])
+  interviewId String
+
+  storageKey String
+  mimeType   String
+  durationSec Int?
+}
+
+model Transcript {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  interview   Interview @relation(fields: [interviewId], references: [id])
+  interviewId String
+
+  rawText      String
+  redactedText String
+
+  segments TranscriptSegment[]
+}
+
+model TranscriptSegment {
+  id        String   @id @default(cuid())
+  transcript   Transcript @relation(fields: [transcriptId], references: [id])
+  transcriptId String
+
+  sequenceIndex Int
+  speakerLabel  String?
+  startMs       Int?
+  endMs         Int?
+  rawText       String
+  redactedText  String
+
+  highlights     Highlight[]
+  analysisChunks AnalysisChunk[]
+}
+
+model Highlight {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  archivedAt DateTime?
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  interview   Interview? @relation(fields: [interviewId], references: [id])
+  interviewId String?
+
+  /// Qualitative feedback session (no interview transcript); mutually exclusive with interviewId in app layer.
+  feedbackItem   FeedbackItem? @relation(fields: [feedbackItemId], references: [id], onDelete: Cascade)
+  feedbackItemId String?
+
+  transcriptSegment   TranscriptSegment? @relation(fields: [transcriptSegmentId], references: [id])
+  transcriptSegmentId String?
+
+  quoteText      String
+  normalizedText String
+
+  startCharIndex Int?
+  endCharIndex   Int?
+
+  observationHighlights ObservationHighlight[]
+}
+
+/// Atomic research unit (evidence-backed); former `Theme` table renamed in migration.
+model Observation {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  name    String
+  summary String?
+
+  /// 0–1 confidence from synthesis or review; rolled up to taxonomy Theme.
+  confidence Float?
+
+  sourceSynthesisJobId String?
+
+  highlights ObservationHighlight[]
+  themes     ObservationTheme[]
+  /// Explicit links to LLMCode / analysis chunks (in addition to highlight-based evidence).
+  analysisChunks ObservationAnalysisChunk[]
+}
+
+/// Staging theme clusters before apply to taxonomy Theme.
+model DraftTheme {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  name        String
+  description String @db.Text
+  obsIds      String[]
+  confidence  Float?
+  /// Optional LLM cluster key (e.g. dt_1); keeps DB in sync if Prisma client expects the column.
+  draftKey    String?
+
+  sourceSynthesisJob   SynthesisJob? @relation(fields: [sourceSynthesisJobId], references: [id], onDelete: SetNull)
+  sourceSynthesisJobId String?
+
+  workflowNodeId String?
+  outputNodeId   String?
+
+  @@index([projectId])
+  @@index([sourceSynthesisJobId])
+}
+
+/// Project-scoped taxonomy; links to observations only. Rollups for fast theme list.
+model Theme {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  name    String
+  status  String @default("active")
+
+  observationCount Int     @default(0)
+  confidence       Float?
+
+  observations ObservationTheme[]
+}
+
+model ObservationTheme {
+  observation   Observation @relation(fields: [observationId], references: [id], onDelete: Cascade)
+  observationId String
+
+  theme   Theme @relation(fields: [themeId], references: [id], onDelete: Cascade)
+  themeId String
+
+  sortOrder Int @default(0)
+
+  @@id([observationId, themeId])
+}
+
+model ObservationHighlight {
+  observation   Observation @relation(fields: [observationId], references: [id], onDelete: Cascade)
+  observationId String
+
+  highlight   Highlight @relation(fields: [highlightId], references: [id], onDelete: Cascade)
+  highlightId String
+
+  @@id([observationId, highlightId])
+}
+
+/// Many-to-many: Observation ↔ AnalysisChunk (stable evidence chain edges).
+model ObservationAnalysisChunk {
+  observation   Observation @relation(fields: [observationId], references: [id], onDelete: Cascade)
+  observationId String
+
+  chunk   AnalysisChunk @relation(fields: [chunkId], references: [id], onDelete: Cascade)
+  chunkId String
+
+  @@id([observationId, chunkId])
+  @@index([chunkId])
+}
+
+model ProjectDocument {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  title   String
+  kind    String
+  status  String   @default("completed")
+
+  contentMarkdown String?
+  contentJson      Json?
+
+  sourceSynthesisJobId String?
+
+  /// pro_workbench | classic_workbench | manual
+  origin         String  @default("manual")
+  creatorLabel   String?
+  createdByUserId String?
+  createdBy      User?   @relation("ProjectDocumentCreatedBy", fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@index([origin])
+  @@index([projectId, createdAt(sort: Desc)])
+}
+
+model SurveyTemplate {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  projectId String?
+
+  name      String
+  questions Json
+
+  instances SurveyInstance[]
+
+  @@index([projectId])
+}
+
+model SurveyInstance {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  template   SurveyTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  templateId String?
+
+  name           String
+  sourceFileName String?
+  csvData        String? @db.Text
+  responses      Json[]
+  /// Optional { columnOrder: string[], columnRoles?: Record<string,string> } for workbench / export.
+  columnMapping  Json?
+
+  /// Optional survey close / deadline for dashboard calendar.
+  closesAt DateTime?
+
+  surveyEvidences SurveyEvidence[]
+
+  @@index([projectId])
+  @@index([templateId])
+}
+
+/// Promoted survey facts / responses as project-map evidence (manual promote from survey overview).
+model SurveyEvidence {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  surveyInstance   SurveyInstance @relation(fields: [surveyInstanceId], references: [id], onDelete: Cascade)
+  surveyInstanceId String
+
+  /// "aggregate" | "response"
+  kind String
+
+  /// Column / question key in SurveyInstance.responses
+  questionKey String
+  /// Aggregate: bucket label (e.g. "Yes"). Response: the cell text.
+  answerText  String @db.Text
+
+  /// Aggregate-only snapshot at promote time
+  bucketCount Int?
+  totalCount  Int?
+  pct         Float?
+
+  /// Response-only: 0-based index into responses[]
+  responseRowIndex Int?
+
+  title String?
+  note  String? @db.Text
+
+  /// Deterministic dedupe key, app-computed
+  sourceKey String @unique
+
+  @@index([projectId, surveyInstanceId])
+}
+
+model DataSource {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  organizationId String
+
+  name String
+  type String
+
+  feedbackItems FeedbackItem[]
+}
+
+/// Project-defined labels for qualitative feedback provenance (e.g. walk-by, meeting).
+model FeedbackSourceType {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  label      String
+  sortOrder  Int      @default(0)
+  archivedAt DateTime?
+
+  feedbackItems FeedbackItem[]
+
+  @@index([projectId, archivedAt])
+}
+
+model FeedbackItem {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  organizationId String
+
+  project   Project? @relation(fields: [projectId], references: [id])
+  projectId String?
+
+  dataSource   DataSource @relation(fields: [dataSourceId], references: [id])
+  dataSourceId String
+
+  feedbackSourceType   FeedbackSourceType? @relation(fields: [feedbackSourceTypeId], references: [id], onDelete: SetNull)
+  feedbackSourceTypeId String?
+
+  title           String?
+  bodyText        String
+  redactedBodyText String
+
+  /// LLM or manual summary (interview-style session recap).
+  summaryText String?
+
+  /// Optional scheduled or session time for dashboard calendar.
+  sessionAt DateTime?
+
+  /// Structured intake metadata (stakeholder, scope, sentiment, etc.); see `FeedbackCaptureContext` in apps/web.
+  captureContext Json @default("{}")
+
+  highlights      Highlight[]
+  analysisChunks AnalysisChunk[]
+}
+
+model RoadmapItem {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  title       String
+  description String?
+  status      String
+  /// From UX synthesis recommendations: high | medium | low
+  priority    String?
+  effort      String?
+}
+
+/// Research-backed recommendations (synthesis / workbench), distinct from strategic roadmap items.
+model Recommendation {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  title       String
+  description String?
+  status      String
+  priority    String?
+  effort      String?
+
+  /// Observation row ids that were used as workflow evidence inputs (e.g. input.observations).
+  sourceObservationIds Json     @default("[]")
+  sourceSynthesisJobId String?
+}
+
+/// Saved UX research plan section (one row per apply; UI may show latest).
+model ResearchPlan {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  primaryQuestions   Json     @default("[]")
+  methodsNote        String?
+  participantNote    String?
+  accessibilityNote  String?
+  usabilityObjectives Json    @default("[]")
+
+  sourceSynthesisJobId String?
+}
+
+model Persona {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  name          String
+  demographics  String?
+  behaviors     String?
+  goals         Json     @default("[]")
+  painPoints    Json     @default("[]")
+  quoteHints    Json     @default("[]")
+  sortOrder     Int      @default(0)
+
+  sourceSynthesisJobId String?
+
+  participants Participant[]
+}
+
+model JourneyStep {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  stage         String
+  userGoal      String?
+  touchpoints   String?
+  painPoints    String?
+  opportunities String?
+  sortOrder     Int     @default(0)
+
+  sourceSynthesisJobId String?
+}
+
+model UsabilityTask {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  name             String
+  scenario         String?
+  successCriteria  String?
+  metricsNote      String?
+  sortOrder        Int     @default(0)
+
+  sourceSynthesisJobId String?
+}
+
+model EvidenceLink {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  fromEntityType String
+  fromEntityId   String
+  toEntityType   String
+  toEntityId     String
+  relationshipType String
+  /// PROVES | DISPROVES | NEUTRAL (app-enforced for now to avoid enum migration churn).
+  polarity         String   @default("PROVES")
+  /// Optional per-link weighting for future scoring (confidence/source-type aware).
+  weight           Float?
+  evidenceStrength String?
+  sourceMethod     String?
+}
+
+/// Free-text evidence entered on the project map (not tied to an interview chunk or highlight).
+model ManualEvidence {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  title    String?
+  bodyText String @db.Text
+
+  @@index([projectId, updatedAt(sort: Desc)])
+}
+
+model SynthesisRoleProfile {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  name   String @unique
+  prompt String
+
+  jobs SynthesisJob[]
+}
+
+model SynthesisJob {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  completedAt DateTime?
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  roleProfile   SynthesisRoleProfile? @relation(fields: [roleProfileId], references: [id])
+  roleProfileId String?
+
+  inputs     Json[]
+  model      String
+  role       String
+  task       String
+  rawOutput  String?
+  outputType String
+  outputData Json?
+  status     String
+  statusDetail String?
+
+  /// Pro Workbench: React Flow graph + viewport (JSON). Null for legacy single-task jobs.
+  workflow   Json?
+  templateId String?
+
+  /// When set, workflow worker should abort cooperatively and mark job canceled.
+  cancelRequestedAt DateTime?
+
+  draftThemes DraftTheme[]
+}
+
+/// Information-architecture tree produced by Pro Workbench output nodes.
+model IaTree {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  title                  String
+  sourceSynthesisJobId   String?
+
+  nodes IaTreeNode[]
+}
+
+model IaTreeNode {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  tree   IaTree @relation(fields: [treeId], references: [id], onDelete: Cascade)
+  treeId String
+
+  parent   IaTreeNode?  @relation("IaTreeNodeChildren", fields: [parentId], references: [id], onDelete: Cascade)
+  parentId String?
+  children IaTreeNode[] @relation("IaTreeNodeChildren")
+
+  label     String
+  sortOrder Int     @default(0)
+  /// Optional UX notes, URL, or LLM metadata
+  meta      Json?
+}
+
+/// Chunk of text for LLMCode-style coding (per interview / segment).
+model AnalysisChunk {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  interview   Interview? @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  interviewId String?
+
+  /// Coded excerpts for feedback sessions (no interview row).
+  feedbackItem   FeedbackItem? @relation(fields: [feedbackItemId], references: [id], onDelete: Cascade)
+  feedbackItemId String?
+
+  transcriptSegment   TranscriptSegment? @relation(fields: [transcriptSegmentId], references: [id], onDelete: SetNull)
+  transcriptSegmentId String?
+  /// Denormalized speaker line(s) when aligned to transcript segments (e.g. one name or "A · B").
+  speakerSummary      String?
+  text                String   @db.Text
+  startCharIndex      Int?
+  endCharIndex        Int?
+  sequenceIndex       Int?
+  stableQuoteId       String?
+  pipelineType        String?
+  sourceRecordId      String?
+  method              String?
+  capturedAt          DateTime?
+
+  participant   Participant? @relation(fields: [participantId], references: [id], onDelete: SetNull)
+  participantId String?
+
+  sourceSynthesisJobId String?
+  workflowNodeId       String?
+
+  assignments ChunkCodeAssignment[]
+  observations ObservationAnalysisChunk[]
+  suggestions CodeSuggestion[]
+
+  @@index([projectId, feedbackItemId])
+  @@index([projectId, stableQuoteId])
+  @@index([projectId, pipelineType])
+  @@unique([projectId, stableQuoteId])
+}
+
+/// Codebook entry for qualitative coding.
+model Code {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  codebook   Codebook? @relation(fields: [codebookId], references: [id], onDelete: SetNull)
+  codebookId String?
+
+  label       String
+  description String?
+  sortOrder   Int     @default(0)
+
+  sourceSynthesisJobId String?
+
+  /// When set, code is hidden from primary pickers; assignments may still exist until migrated.
+  deprecatedAt       DateTime?
+  supersededByCodeId String?
+  supersededBy       Code?     @relation("CodeSupersession", fields: [supersededByCodeId], references: [id], onDelete: SetNull)
+  supersedes         Code[]    @relation("CodeSupersession")
+
+  assignments ChunkCodeAssignment[]
+  sampleChunkCodeLinks CodebookExampleChunkCode[]
+  groupMemberships CodeGroupMembership[]
+  cooccurrenceAsA CodeCooccurrenceStat[] @relation("CodeCooccurrenceA")
+  cooccurrenceAsB CodeCooccurrenceStat[] @relation("CodeCooccurrenceB")
+  suggestions CodeSuggestion[]
+}
+
+model CodeGroup {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  name        String
+  description String?
+  color       String?
+  sortOrder   Int    @default(0)
+
+  memberships CodeGroupMembership[]
+  parentEdges CodeGroupEdge[] @relation("CodeGroupEdgeParent")
+  childEdges  CodeGroupEdge[] @relation("CodeGroupEdgeChild")
+
+  @@index([projectId])
+  @@unique([projectId, name])
+}
+
+model CodeGroupMembership {
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  code   Code @relation(fields: [codeId], references: [id], onDelete: Cascade)
+  codeId String
+
+  group   CodeGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  groupId String
+
+  createdAt DateTime @default(now())
+
+  @@id([codeId, groupId])
+  @@index([projectId, groupId])
+}
+
+/// Optional group→group links. Product UI uses groups as containers for codes only; saves clear edges.
+model CodeGroupEdge {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  parent   CodeGroup @relation("CodeGroupEdgeParent", fields: [parentGroupId], references: [id], onDelete: Cascade)
+  parentGroupId String
+
+  child   CodeGroup @relation("CodeGroupEdgeChild", fields: [childGroupId], references: [id], onDelete: Cascade)
+  childGroupId String
+
+  @@unique([parentGroupId, childGroupId])
+  @@index([projectId, parentGroupId])
+  @@index([projectId, childGroupId])
+}
+
+model CodeCooccurrenceStat {
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  codeA   Code @relation("CodeCooccurrenceA", fields: [codeAId], references: [id], onDelete: Cascade)
+  codeAId String
+
+  codeB   Code @relation("CodeCooccurrenceB", fields: [codeBId], references: [id], onDelete: Cascade)
+  codeBId String
+
+  chunkCount       Int
+  normalizedScore  Float?
+  byPipeline       Json?
+  byMethod         Json?
+  byParticipant    Json?
+  updatedAt        DateTime @updatedAt
+  createdAt        DateTime @default(now())
+
+  @@id([projectId, codeAId, codeBId])
+  @@index([projectId, chunkCount])
+}
+
+model CodeSuggestion {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  chunk   AnalysisChunk @relation(fields: [chunkId], references: [id], onDelete: Cascade)
+  chunkId String
+
+  code   Code @relation(fields: [codeId], references: [id], onDelete: Cascade)
+  codeId String
+
+  confidence   Float?
+  rationale    String?
+  model        String?
+  modelVersion String?
+  status       String
+  source       String
+
+  @@index([projectId, chunkId, status])
+  @@index([projectId, codeId, status])
+}
+
+model Codebook {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  name        String
+  description String?
+
+  codes         Code[]
+  sampleChunks  CodebookExampleChunk[]
+
+  @@index([projectId])
+  @@unique([projectId, name])
+}
+
+model CodebookExampleChunk {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  codebook   Codebook @relation(fields: [codebookId], references: [id], onDelete: Cascade)
+  codebookId String
+
+  text      String @db.Text
+  notes     String?
+  sortOrder Int    @default(0)
+
+  codeLinks CodebookExampleChunkCode[]
+
+  @@index([projectId])
+  @@index([codebookId, sortOrder])
+}
+
+/// Many codes per codebook sample chunk, optional annotator confidence 0..1.
+model CodebookExampleChunkCode {
+  exampleChunk   CodebookExampleChunk @relation(fields: [exampleChunkId], references: [id], onDelete: Cascade)
+  exampleChunkId String
+
+  code   Code @relation(fields: [codeId], references: [id], onDelete: Cascade)
+  codeId String
+
+  confidence Float?
+
+  @@id([exampleChunkId, codeId])
+  @@index([codeId])
+}
+
+model ChunkCodeAssignment {
+  chunk   AnalysisChunk @relation(fields: [chunkId], references: [id], onDelete: Cascade)
+  chunkId String
+
+  code   Code @relation(fields: [codeId], references: [id], onDelete: Cascade)
+  codeId String
+
+  confidence Float?
+  source     String
+
+  @@id([chunkId, codeId])
+}
+
+/// Vector embeddings for RAG (highlights, transcript segments, or transcript windows).
+/// The `embedding` column is pgvector; use raw SQL helpers in `@db/rag` for upsert/search.
+model ResearchEmbedding {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  /// highlight | transcript_segment | transcript_window
+  sourceType String
+  /// Highlight id, TranscriptSegment id, or deterministic chunk key (e.g. transcriptId:chunk:0)
+  sourceId String
+
+  textHash String
+  content  String @db.Text
+
+  interviewId  String?
+  transcriptId String?
+
+  embedding Unsupported("vector(768)")
+
+  @@unique([sourceType, sourceId])
+  @@index([projectId])
+}
+
+/// Chunked embeddings for workflow deliverables and related project artifacts (local-first RAG).
+/// Same vector dimension as `ResearchEmbedding` (768). Use `@db/artifact-retrieval` helpers.
+model ArtifactRetrievalChunk {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  /// project_document | recommendation | journey_step | ia_tree_node | roadmap_item | synthesis_job | workflow_node | usability_task | research_plan | persona | ...
+  sourceKind String
+  sourceId   String
+  chunkIndex Int      @default(0)
+
+  synthesisJobId   String?
+  workflowNodeId   String?
+
+  title   String?
+  content String @db.Text
+
+  embedding Unsupported("vector(768)")
+
+  @@unique([sourceKind, sourceId, chunkIndex])
+  @@index([projectId])
+}
+

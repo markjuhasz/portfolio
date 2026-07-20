@@ -1,0 +1,29 @@
+FROM node:26-slim AS build
+
+WORKDIR /app
+
+RUN apt-get update -y && apt-get upgrade -y \
+  && apt-get install -y --no-install-recommends openssl ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY . .
+
+RUN npm ci
+RUN npm run prisma:generate
+RUN cd packages/db && npm run build
+RUN npm run build:worker
+
+FROM node:26-slim AS runtime
+
+WORKDIR /app
+ENV NODE_ENV=production
+
+RUN apt-get update -y && apt-get upgrade -y \
+  && apt-get install -y --no-install-recommends openssl ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+RUN rm -rf /usr/local/lib/node_modules/npm \
+  && rm -f /usr/local/bin/npm /usr/local/bin/npx
+
+COPY --from=build /app /app
+
+CMD ["node", "apps/worker/dist/index.js"]

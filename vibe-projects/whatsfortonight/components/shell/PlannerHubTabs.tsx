@@ -1,0 +1,42 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+export default function PlannerHubTabs() {
+  const pathname = usePathname() || '';
+  const isTonight =
+    pathname === '/' ||
+    pathname === '/browse' ||
+    pathname === '/browse/tonight';
+  const isWeekly = pathname.startsWith('/plan');
+
+  const tabClass = (active: boolean) =>
+    `px-3 py-2 text-sm font-medium rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-botanical ${
+      active
+        ? 'border-botanical bg-soft-blue/70 text-ink'
+        : 'border-border-subtle text-ink-muted hover:bg-black/[0.04] hover:text-ink'
+    }`;
+
+  return (
+    <nav
+      className="flex flex-wrap gap-2 mb-6 lg:hidden"
+      aria-label="Planner views"
+    >
+      <Link
+        href="/browse/tonight"
+        className={tabClass(isTonight)}
+        aria-current={isTonight ? 'page' : undefined}
+      >
+        Tonight
+      </Link>
+      <Link
+        href="/plan"
+        className={tabClass(isWeekly)}
+        aria-current={isWeekly ? 'page' : undefined}
+      >
+        Weekly plan
+      </Link>
+    </nav>
+  );
+}

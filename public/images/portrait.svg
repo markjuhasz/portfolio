@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#141414"/>
+  <circle cx="200" cy="160" r="72" stroke="#e8e0d4" stroke-width="2" fill="none"/>
+  <path d="M80 340c40-56 96-84 120-84s80 28 120 84" stroke="#e8e0d4" stroke-width="2" fill="none"/>
+  <text x="200" y="380" text-anchor="middle" fill="#888" font-family="system-ui,sans-serif" font-size="14">Portrait</text>
+</svg>

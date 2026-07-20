@@ -1,0 +1,58 @@
+.prose {
+  margin: 0 0 1.15em;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.prose:last-child {
+  margin-bottom: 0;
+}
+
+.pullQuote {
+  margin: var(--space-lg) 0;
+  padding: 0;
+  border: none;
+  font-size: 1.35rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--essay-accent, var(--accent));
+}
+
+.list {
+  margin: var(--space-md) 0 var(--space-lg);
+  padding-left: 1.25rem;
+  font-size: 1rem;
+}
+
+.list li {
+  margin-bottom: 0.35rem;
+}
+
+.heading {
+  margin: var(--space-xl) 0 var(--space-md);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.spacing {
+  text-align: center;
+  margin: var(--space-lg) 0;
+  color: var(--text-muted);
+  letter-spacing: 0.5em;
+}
+
+.media {
+  margin: var(--space-lg) 0;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+}
+
+.media figcaption {
+  margin-top: var(--space-xs);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}

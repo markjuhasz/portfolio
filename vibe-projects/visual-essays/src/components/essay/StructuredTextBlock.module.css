@@ -1,0 +1,41 @@
+.block {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: var(--space-lg) 0;
+  padding: var(--space-md);
+  background: var(--essay-surface, var(--bg-elevated));
+  border-left: 2px solid var(--essay-accent, var(--accent));
+  overflow-x: auto;
+}
+
+.forum {
+  color: var(--text);
+}
+
+.patent {
+  font-size: 0.75rem;
+  border-left-color: var(--text-muted);
+  color: var(--text-muted);
+}
+
+.faq {
+  border-left-style: dashed;
+}
+
+.twoColumn {
+  columns: 2;
+  column-gap: var(--space-lg);
+}
+
+@media (max-width: 640px) {
+  .twoColumn {
+    columns: 1;
+  }
+}
+
+.transcript {
+  font-style: italic;
+}

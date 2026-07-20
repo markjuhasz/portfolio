@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source "../app/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../components/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../hooks/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../lib/**/*.{js,ts,jsx,tsx,mdx}";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 1.1;
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 1.2;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.5;
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1.35;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-container: hsl(var(--primary-container));
+  --color-primary-gradient-foreground: hsl(var(--primary-gradient-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-tertiary: hsl(var(--tertiary));
+  --color-tertiary-foreground: hsl(var(--tertiary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-input-fill: hsl(var(--input-fill));
+  --color-surface-bright: hsl(var(--surface-bright));
+  --color-ring: hsl(var(--ring));
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+}
+
+/* Obsidian Lab — shared */
+:root {
+  --radius: 0.375rem;
+  /* Fallback when theme class is missing (matches dark CTA band) */
+  --primary-gradient-from: 266 52% 28%;
+  --primary-gradient-to: 271 58% 46%;
+  --primary-gradient-foreground: 0 0% 100%;
+  /* Main app column: scales up at xl / 2xl (see app-sidebar-shell) */
+  --app-shell-content-max: 72rem;
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --app-shell-content-max: 80rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --app-shell-content-max: 90rem;
+  }
+}
+
+/* Light (derived; design.md is dark-first) */
+.light {
+  --background: 270 20% 98%;
+  --foreground: 266 28% 14%;
+  --card: 270 14% 96%;
+  --card-foreground: 266 28% 14%;
+  --popover: 270 14% 96%;
+  --popover-foreground: 266 28% 14%;
+  /* Brighter/more saturated accent; keep white text AA on solid/gradient */
+  --primary: 271 82% 44%;
+  --primary-foreground: 0 0% 100%;
+  --primary-container: 271 62% 30%;
+  /* Gradient CTA: mid stops so one foreground meets WCAG AA on full fill */
+  --primary-gradient-from: 271 78% 34%;
+  --primary-gradient-to: 271 86% 46%;
+  --primary-gradient-foreground: 0 0% 100%;
+  --secondary: 270 10% 90%;
+  --secondary-foreground: 266 28% 18%;
+  --muted: 270 12% 92%;
+  --muted-foreground: 266 14% 32%;
+  --accent: 270 12% 92%;
+  --accent-foreground: 266 28% 14%;
+  --tertiary: 187 92% 34%;
+  --tertiary-foreground: 187 80% 12%;
+  --destructive: 0 72% 46%;
+  --border: 266 12% 80%;
+  --input: 266 12% 80%;
+  --input-fill: 270 12% 94%;
+  --surface-bright: 270 14% 97%;
+  --ring: 271 84% 40%;
+  --sidebar-background: 270 16% 95%;
+  --sidebar-foreground: 266 26% 16%;
+  --sidebar-primary: 271 82% 44%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 270 12% 90%;
+  --sidebar-accent-foreground: 266 28% 14%;
+  --sidebar-border: 266 12% 82%;
+  --sidebar-ring: 271 84% 40%;
+}
+
+/* Obsidian Lab — dark */
+.dark {
+  --background: 0 0% 5.5%;
+  --foreground: 0 0% 96%;
+  --card: 180 3% 10.5%;
+  --card-foreground: 0 0% 96%;
+  --popover: 180 2% 14%;
+  --popover-foreground: 0 0% 96%;
+  --primary: 271 100% 86%;
+  --primary-foreground: 266 48% 11%;
+  --primary-container: 266 52% 37%;
+  /* Gradient CTA: stay in mid-luminance band so white text passes AA (avoid 86% end) */
+  --primary-gradient-from: 266 52% 28%;
+  --primary-gradient-to: 271 58% 46%;
+  --primary-gradient-foreground: 0 0% 100%;
+  --secondary: 180 2% 15%;
+  --secondary-foreground: 0 0% 93%;
+  --muted: 180 2% 12%;
+  --muted-foreground: 0 0% 55%;
+  --accent: 180 2% 14%;
+  --accent-foreground: 0 0% 96%;
+  --tertiary: 187 100% 82%;
+  --tertiary-foreground: 187 60% 12%;
+  --destructive: 0 72% 58%;
+  --border: 0 0% 16%;
+  --input: 0 0% 18%;
+  --input-fill: 180 2% 15%;
+  --surface-bright: 180 2% 19%;
+  --ring: 271 85% 72%;
+  --sidebar-background: 0 0% 7.5%;
+  --sidebar-foreground: 0 0% 93%;
+  --sidebar-primary: 271 100% 86%;
+  --sidebar-primary-foreground: 266 48% 11%;
+  --sidebar-accent: 180 2% 12%;
+  --sidebar-accent-foreground: 0 0% 93%;
+  --sidebar-border: 0 0% 14%;
+  --sidebar-ring: 271 85% 72%;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Primary CTA gradient (Obsidian Lab) — stops are theme-tuned for contrast; see docs/design.md */
+.bg-primary-gradient {
+  background-image: linear-gradient(
+    135deg,
+    hsl(var(--primary-gradient-from)) 0%,
+    hsl(var(--primary-gradient-to)) 100%
+  );
+}
+
+.bg-primary-gradient:hover {
+  filter: brightness(1.06);
+}
+
+.font-display {
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Pro Workbench — default cursor on graph; grab only while panning the pane */
+.workbench-pro-flow .react-flow__node {
+  cursor: default !important;
+}
+
+.workbench-pro-flow .react-flow__pane {
+  cursor: default !important;
+  /* Let dot background (z-index -1) show through; an opaque pane would hide the grid. */
+  background: transparent !important;
+}
+
+.workbench-pro-canvas.workbench-pro--panning .react-flow__pane {
+  cursor: grabbing !important;
+}
+
+/* Bottom toolbar + minimap cluster: stay inside the canvas, don’t spill past overflow:hidden */
+.workbench-pro-flow .workbench-pro-bottom-panel-cluster.react-flow__panel {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
+}
+
+.workbench-pro-flow .workbench-pro-minimap-embed.react-flow__panel {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  width: 100%;
+  max-width: none;
+}

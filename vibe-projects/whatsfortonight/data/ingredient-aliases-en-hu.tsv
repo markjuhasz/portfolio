@@ -1,0 +1,237 @@
+# Curated EN/HU aliases for public.ingredients.
+# Format: ingredient_name<TAB>alias<TAB>locale
+# ingredient_name MUST match public.ingredients.name (case-insensitive) from migrations
+# 009, 020, 023, and 033 — not the UI list in lib/data/ingredients.ts.
+# Source tag assigned by the importer as "seed:en-hu-v1".
+#
+# --- Vegetables ---
+Leeks	leek	en
+Leeks	leeks	en
+Leeks	póréhagyma	hu
+Leeks	pore hagyma	hu
+Onion	onion	en
+Onion	hagyma	hu
+Onion	vöröshagyma	hu
+Onion	voroshagyma	hu
+Onion	lila hagyma	hu
+Bell pepper	bell pepper	en
+Bell pepper	pepper	en
+Bell pepper	paprika	hu
+Bell pepper	kaliforniai paprika	hu
+Bell pepper	paprika kaliforniai	hu
+Bell pepper	tv paprika	hu
+Carrots	carrot	en
+Carrots	carrots	en
+Carrots	sárgarépa	hu
+Carrots	sargarepa	hu
+Carrots	répa	hu
+Celery	celery	en
+Celery	zeller	hu
+Celery	zellerszár	hu
+Celery	szárzeller	hu
+Russet potatoes	potato	en
+Russet potatoes	potatoes	en
+Russet potatoes	burgonya	hu
+Russet potatoes	krumpli	hu
+Sweet potatoes	sweet potato	en
+Sweet potatoes	sweet potatoes	en
+Sweet potatoes	édesburgonya	hu
+Sweet potatoes	edesburgonya	hu
+Sweet potatoes	batáta	hu
+Roma tomatoes	tomato	en
+Roma tomatoes	tomatoes	en
+Roma tomatoes	paradicsom	hu
+Cherry tomatoes	koktélparadicsom	hu
+Cherry tomatoes	cherry tomato	en
+Cucumber	cucumber	en
+Cucumber	uborka	hu
+Cucumber	kígyóuborka	hu
+Zucchini	zucchini	en
+Zucchini	courgette	en
+Zucchini	cukkini	hu
+Romaine lettuce	lettuce	en
+Romaine lettuce	saláta	hu
+Romaine lettuce	fejes saláta	hu
+Iceberg lettuce	jégsaláta	hu
+Iceberg lettuce	iceberg	en
+Green cabbage	cabbage	en
+Green cabbage	káposzta	hu
+Green cabbage	fejes káposzta	hu
+Red cabbage	lila káposzta	hu
+Red cabbage	vörös káposzta	hu
+Red cabbage	red cabbage	en
+Broccoli	broccoli	en
+Broccoli	brokkoli	hu
+Cauliflower	cauliflower	en
+Cauliflower	karfiol	hu
+Brussels sprouts	brussels sprouts	en
+Brussels sprouts	kelbimbó	hu
+Button mushrooms	mushroom	en
+Button mushrooms	mushrooms	en
+Button mushrooms	gomba	hu
+Button mushrooms	csiperke	hu
+Shiitake mushrooms	shiitake	hu
+Baby spinach	spinach	en
+Baby spinach	spenót	hu
+Kale	kale	en
+Kale	fodros kel	hu
+Kale	kelkáposzta	hu
+Eggplant	eggplant	en
+Eggplant	aubergine	en
+Eggplant	padlizsán	hu
+Green beans	green beans	en
+Green beans	zöldbab	hu
+Green peas	peas	en
+Green peas	zöldborsó	hu
+Green peas	borsó	hu
+Corn kernels	corn	en
+Corn kernels	kukorica	hu
+Asparagus	asparagus	en
+Asparagus	spárga	hu
+Beetroot	beet	en
+Beetroot	beetroot	en
+Beetroot	cékla	hu
+Radishes	radish	en
+Radishes	retek	hu
+Radishes	hónapos retek	hu
+Turnips	turnip	en
+Turnips	tarlórépa	hu
+Turnips	fehérrépa	hu
+Fennel bulb	fennel	en
+Fennel bulb	édeskömény	hu
+Artichoke hearts	artichoke	en
+Artichoke hearts	articsóka	hu
+Okra	okra	en
+Okra	bámia	hu
+Swiss chard	swiss chard	en
+Swiss chard	mángold	hu
+Bok choy	bok choy	en
+Bok choy	pak choi	hu
+Collard greens	collard greens	en
+Collard greens	leveles kel	hu
+Watercress	watercress	en
+Watercress	vízitorma	hu
+#
+# --- Fruits ---
+Apple	apple	en
+Apple	alma	hu
+Banana	banana	en
+Banana	banán	hu
+Lemon	lemon	en
+Lemon	citrom	hu
+Lime	lime	en
+Lime	zöldcitrom	hu
+Orange	orange	en
+Orange	narancs	hu
+Grapefruit	grapefruit	en
+Grapefruit	grépfrút	hu
+Grapes	grapes	en
+Grapes	szőlő	hu
+Strawberries	strawberries	en
+Strawberries	strawberry	en
+Strawberries	eper	hu
+Strawberries	földieper	hu
+Blueberries	blueberries	en
+Blueberries	áfonya	hu
+Blueberries	erdei áfonya	hu
+Raspberries	raspberries	en
+Raspberries	málna	hu
+Blackberries	blackberries	en
+Blackberries	szeder	hu
+Cherries	cherries	en
+Cherries	cseresznye	hu
+Cherries	meggy	hu
+Peach	peach	en
+Peach	őszibarack	hu
+Peach	barack	hu
+Pear	pear	en
+Pear	körte	hu
+Plum	plum	en
+Plum	szilva	hu
+Pineapple	pineapple	en
+Pineapple	ananász	hu
+Watermelon	watermelon	en
+Watermelon	görögdinnye	hu
+Cantaloupe	cantaloupe	en
+Cantaloupe	sárgadinnye	hu
+Mango	mango	en
+Mango	mangó	hu
+Kiwi	kiwi	en
+Kiwi	kivi	hu
+Avocado	avocado	en
+Avocado	avokádó	hu
+Pomegranate seeds	pomegranate	en
+Pomegranate seeds	gránátalma	hu
+#
+# --- Dairy / eggs ---
+Milk	milk	en
+Milk	tej	hu
+Butter	butter	en
+Butter	vaj	hu
+Cheese	cheese	en
+Cheese	sajt	hu
+Plain yogurt	yogurt	en
+Plain yogurt	joghurt	hu
+Plain yogurt	natur joghurt	hu
+Greek yogurt	greek yogurt	en
+Greek yogurt	görög joghurt	hu
+Greek yogurt	görög	hu
+Eggs	eggs	en
+Eggs	tojás	hu
+Sour cream	sour cream	en
+Sour cream	tejföl	hu
+Heavy cream	cream	en
+Heavy cream	tejszín	hu
+Heavy cream	habtejszín	hu
+#
+# --- Meat / protein ---
+Chicken breast	chicken breast	en
+Chicken breast	chicken breasts	en
+Chicken breast	csirkemell	hu
+Chicken breast	csirke mell	hu
+Chicken thighs	chicken thigh	en
+Chicken thighs	chicken thighs	en
+Chicken thighs	csirkecomb	hu
+Chicken thighs	csirke comb	hu
+#
+# --- Herbs & spices ---
+Fresh parsley	parsley	en
+Fresh parsley	petrezselyem	hu
+Fresh parsley	petrezselyemzöld	hu
+Dried parsley	szárított petrezselyem	hu
+Fresh basil	basil	en
+Fresh basil	bazsalikom	hu
+Fresh basil	fűszerbazsalikom	hu
+Dried basil	szárított bazsalikom	hu
+Fresh dill	dill	en
+Fresh dill	kapor	hu
+Dried dill	szárított kapor	hu
+Cilantro	cilantro	en
+Cilantro	koriander	hu
+Fresh mint	mint	en
+Fresh mint	menta	hu
+Dried mint	szárított menta	hu
+Rosemary	rosemary	en
+Rosemary	rozmaring	hu
+Thyme	thyme	en
+Thyme	kakukkfű	hu
+Oregano	oregano	en
+Oregano	oregánó	hu
+Chives	chives	en
+Chives	snidling	hu
+Garlic	garlic	en
+Garlic	fokhagyma	hu
+Fresh ginger	ginger	en
+Fresh ginger	gyömbér	hu
+Black pepper	black pepper	en
+Black pepper	bors	hu
+Black pepper	feketebors	hu
+Paprika	paprika powder	en
+Paprika	pirospaprika	hu
+Paprika	fűszerpaprika	hu
+Cinnamon	cinnamon	en
+Cinnamon	fahéj	hu
+Ground cumin	cumin	en
+Ground cumin	kömény	hu
+Bay leaves	bay leaf	en
+Bay leaves	babérlevél	hu

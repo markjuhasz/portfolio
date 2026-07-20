@@ -1,0 +1,20 @@
+# Use existing `ux-platform/web:local`, `ux-platform/worker:local`, and
+# `ux-platform/openviking:local` images (no `build:` / no `docker compose build`).
+#
+# Merge after `docker-compose.local.yml` (not with `docker-compose.local.build.yml`).
+#
+#   docker compose -f docker-compose.local.yml -f docker-compose.local.nobuild.yml up -d
+#
+# Offline stack with prebuilt locals:
+#   docker compose -f docker-compose.local.yml -f docker-compose.local.nobuild.yml -f docker-compose.local.offline.yml up -d
+
+services:
+  openviking:
+    build: !reset null
+    image: ux-platform/openviking:local
+
+  web:
+    image: ux-platform/web:local
+
+  worker:
+    image: ux-platform/worker:local

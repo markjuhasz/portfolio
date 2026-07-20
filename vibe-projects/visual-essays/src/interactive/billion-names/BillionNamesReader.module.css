@@ -1,0 +1,89 @@
+.reader {
+  --bn-bg: #000000;
+  --bn-text: #e8e6e3;
+  background: var(--bn-bg);
+  color: var(--bn-text);
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.byline {
+  margin: 0 0 var(--space-xl);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6a6a78;
+}
+
+.essay {
+  font-size: 1.08rem;
+  line-height: 1.72;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.paragraph {
+  margin: 0 0 1.15em;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.finalParagraph {
+  margin-top: var(--space-lg);
+  text-align: left;
+}
+
+.letter,
+.letterFinal {
+  display: inline;
+}
+
+.letter {
+  color: var(--bn-text);
+  transition: color 0.08s linear;
+}
+
+.letterFlicker {
+  animation: bn-flicker 0.14s steps(2, end) infinite;
+}
+
+.letterGone {
+  color: var(--bn-bg);
+  animation: none;
+}
+
+.letterFinal {
+  color: var(--bn-text);
+}
+
+@keyframes bn-flicker {
+  0% {
+    opacity: 1;
+    color: var(--bn-text);
+  }
+  40% {
+    opacity: 0.25;
+    color: #3a3a44;
+  }
+  70% {
+    opacity: 0.85;
+    color: #9a9aa8;
+  }
+  100% {
+    opacity: 0.35;
+    color: #1a1a1e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letterFlicker {
+    animation: none;
+  }
+
+  .letterGone {
+    transition: none;
+  }
+}

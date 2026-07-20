@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Curated Table — design tokens */
+:root {
+  --paper: #faf9f6;
+  --ink: #2c2c28;
+  --ink-muted: #5c5a54;
+  --botanical: #879b7d;
+  --botanical-hover: #6f8166;
+  --soft-blue: #e1e9fe;
+  --warm-orange: #ffb380;
+  --mustard: #e6b94d;
+  --terracotta: #d97b67;
+  --border-subtle: rgba(44, 44, 40, 0.12);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-botanical: var(--botanical);
+  --color-botanical-hover: var(--botanical-hover);
+  --color-soft-blue: var(--soft-blue);
+  --color-warm-orange: var(--warm-orange);
+  --color-mustard: var(--mustard);
+  --color-terracotta: var(--terracotta);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-epilogue), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Category color accents (ingredient rows, chips) — calm, not alarming */
+[data-category="produce"] {
+  --category-tint: #879b7d;
+  --category-bg: rgba(135, 155, 125, 0.12);
+}
+[data-category="dairy"] {
+  --category-tint: #6b8cae;
+  --category-bg: rgba(107, 140, 174, 0.12);
+}
+[data-category="meat"] {
+  --category-tint: #d97b67;
+  --category-bg: rgba(217, 123, 103, 0.1);
+}
+[data-category="pantry"] {
+  --category-tint: #c4a35a;
+  --category-bg: rgba(230, 185, 77, 0.14);
+}
+[data-category="frozen"] {
+  --category-tint: #7a9eb1;
+  --category-bg: rgba(122, 158, 177, 0.12);
+}
+[data-category="other"] {
+  --category-tint: #8a8880;
+  --category-bg: rgba(138, 136, 128, 0.1);
+}
+
+.category-stripe {
+  border-left: 3px solid var(--category-tint, var(--botanical));
+  background-color: var(--category-bg, rgba(135, 155, 125, 0.08));
+}
+
+/* Screen reader only utility class for accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

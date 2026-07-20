@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg18-trixie
+    container_name: ux_platform_safe_postgres
+    environment:
+      POSTGRES_USER: ux
+      POSTGRES_PASSWORD: ux
+      POSTGRES_DB: ux_platform
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata_safe:/var/lib/postgresql
+      - ./docker/postgres/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ux -d ux_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: ux-platform/web:local
+    container_name: ux_platform_safe_web
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.safe
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://ux:ux@postgres:5432/ux_platform?schema=public
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+volumes:
+  pgdata_safe:

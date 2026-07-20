@@ -1,0 +1,61 @@
+.page {
+  --essay-accent: #9b6bcc;
+  min-height: 100vh;
+  background: #0f0e0d;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm) var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  background: linear-gradient(to bottom, rgba(15, 14, 13, 0.92) 70%, transparent);
+  pointer-events: none;
+}
+
+.header a,
+.header h1,
+.header p {
+  pointer-events: auto;
+}
+
+.back {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(232, 220, 210, 0.5);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--essay-accent);
+}
+
+.title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(232, 220, 210, 0.75);
+}
+
+.dek {
+  margin: 0;
+  flex: 1 1 100%;
+  max-width: 36rem;
+  font-size: 0.75rem;
+  color: rgba(232, 220, 210, 0.4);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: var(--space-sm) var(--space-md);
+  }
+}

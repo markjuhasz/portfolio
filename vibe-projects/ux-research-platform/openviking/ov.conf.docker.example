@@ -1,0 +1,30 @@
+{
+  "server": {
+    "auth_mode": "api_key",
+    "root_api_key": "ux-platform-local-openviking-dev"
+  },
+  "storage": {
+    "workspace": "/var/lib/openviking"
+  },
+  "log": {
+    "level": "INFO",
+    "output": "stdout"
+  },
+  "embedding": {
+    "dense": {
+      "api_base": "http://host.docker.internal:11434/v1",
+      "api_key": "ollama",
+      "provider": "openai",
+      "dimension": 768,
+      "model": "nomic-embed-text:latest"
+    },
+    "max_concurrent": 10
+  },
+  "vlm": {
+    "api_base": "http://host.docker.internal:11434/v1",
+    "api_key": "ollama",
+    "provider": "openai",
+    "model": "qwen3.5:2b",
+    "max_concurrent": 20
+  }
+}

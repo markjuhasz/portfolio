@@ -1,0 +1,35 @@
+# Build overlay: build web + worker images locally from the repo's Dockerfiles
+# instead of using the digest pins in `docker-compose.local.yml` (which point at
+# images that only exist on whoever produced them).
+#
+# The base compose file pins `ux-platform/web@sha256:…` and
+# `ux-platform/worker@sha256:…`. There's no public registry for those, so a
+# fresh `docker compose ... up` fails with:
+#   "pull access denied for ux-platform/web, repository does not exist"
+# This overlay overrides the image to a local `:local` tag and adds a `build:`
+# directive so `--build` actually builds them.
+#
+# Usage (typical: build + offline overlay together):
+#
+#   docker compose \
+#     -f docker-compose.local.yml \
+#     -f docker-compose.local.build.yml \
+#     -f docker-compose.local.offline.yml \
+#     up -d --build
+#
+# Without the offline overlay, just drop the last `-f`. After the first
+# `--build` you can omit it on later `up` runs; Docker will reuse the local
+# `ux-platform/web:local` / `ux-platform/worker:local` tags.
+
+services:
+  web:
+    image: ux-platform/web:local
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+
+  worker:
+    image: ux-platform/worker:local
+    build:
+      context: .
+      dockerfile: Dockerfile.worker

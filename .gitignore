@@ -2,6 +2,11 @@
 
 # dependencies
 /node_modules
+/vibe-projects/**/node_modules
+/vibe-projects/**/.next
+/vibe-projects/**/dist
+/vibe-projects/**/.output
+/vibe-projects/**/.nuxt
 /.pnp
 .pnp.*
 .yarn/*
@@ -32,6 +37,12 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+
+# local secrets / machine-specific OpenViking configs
+**/openviking/ov copy.conf
+**/openviking/ov.conf
+!**/*.example
+!**/*.example.*
 
 # vercel
 .vercel
